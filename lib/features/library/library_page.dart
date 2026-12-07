@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/formatters.dart';
 import '../../core/navigation.dart';
+import '../article/reading_tracker.dart';
 import '../../models/article.dart';
 import '../../services/library/library_service.dart';
 import '../../state/app_store.dart';
@@ -617,7 +618,22 @@ class _HistoryTab extends StatelessWidget {
                   child: const Text('清空'),
                 ),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: <Widget>[
+                  ReadingStatChip(
+                    icon: Icons.today_outlined,
+                    label: '今日 ${formatDuration(store.readSecondsToday())}',
+                  ),
+                  ReadingStatChip(
+                    icon: Icons.timelapse,
+                    label: '累计 ${formatDuration(store.totalReadSeconds)}',
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
               for (final ReadingRecord record in records.take(30))
                 InkWell(
                   onTap: () => openArticle(context, record.articleId),
@@ -639,7 +655,11 @@ class _HistoryTab extends StatelessWidget {
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                '${record.sourceName.isEmpty ? '—' : record.sourceName} · 打开 ${record.openCount} 次 · ${formatRelativeTime(record.lastOpenedAt)}',
+                                '${record.sourceName.isEmpty ? '—' : record.sourceName}'
+                                ' · 打开 ${record.openCount} 次'
+                                '${record.readSeconds > 0 ? ' · 阅读 ${formatDuration(record.readSeconds)}' : ''}'
+                                '${record.completion > 0 ? ' · 完成 ${(record.completion * 100).round()}%' : ''}'
+                                ' · ${formatRelativeTime(record.lastOpenedAt)}',
                                 style: AppType.meta,
                               ),
                             ],

@@ -356,6 +356,27 @@ class AppStore extends ChangeNotifier {
     _saveLibraryState();
   }
 
+  /// Accrues time spent on an article (called by the reader page).
+  void recordReading(
+    String articleId, {
+    required int readSeconds,
+    double completion = 0,
+  }) {
+    final Article? article = articleById(articleId);
+    library.recordReading(
+      articleId: articleId,
+      readSeconds: readSeconds,
+      completion: completion,
+      title: article?.title ?? '',
+      sourceName: article?.sourceName ?? '',
+    );
+    _saveLibraryState();
+  }
+
+  int get totalReadSeconds => library.totalReadSeconds;
+
+  int readSecondsToday() => library.readSecondsToday(AppClock.now());
+
   void markRead(String id) {
     if (_readIds.add(id)) {
       final Article? article = articleById(id);

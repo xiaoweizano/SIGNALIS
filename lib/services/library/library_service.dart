@@ -105,14 +105,62 @@ class LibraryService extends ChangeNotifier {
     double completion = 0,
     int readSeconds = 0,
   }) {
+    _updateRecord(
+      articleId,
+      at: at,
+      title: title,
+      sourceName: sourceName,
+      incrementOpen: true,
+      completion: completion,
+      readSeconds: readSeconds,
+    );
+  }
+
+  /// Accrues reading time / completion without counting another open.
+  /// Called while the article page is visible and again when it closes.
+  void recordReading({
+    required String articleId,
+    required int readSeconds,
+    double completion = 0,
+    String title = '',
+    String sourceName = '',
+    DateTime? at,
+  }) {
+    if (readSeconds <= 0 && completion <= 0) {
+      return;
+    }
+    _updateRecord(
+      articleId,
+      at: at,
+      title: title,
+      sourceName: sourceName,
+      incrementOpen: false,
+      completion: completion,
+      readSeconds: readSeconds,
+    );
+  }
+
+  void _updateRecord(
+    String articleId, {
+    required bool incrementOpen,
+    DateTime? at,
+    String title = '',
+    String sourceName = '',
+    double completion = 0,
+    int readSeconds = 0,
+  }) {
     final DateTime now = at ?? DateTime.now();
     final ReadingRecord? existing = _records[articleId];
+    if (existing == null && !incrementOpen) {
+      // Nothing to accrue against yet; the open handler creates the record.
+      return;
+    }
     _records[articleId] = ReadingRecord(
       articleId: articleId,
       title: title.isEmpty ? (existing?.title ?? '') : title,
       sourceName:
           sourceName.isEmpty ? (existing?.sourceName ?? '') : sourceName,
-      openCount: (existing?.openCount ?? 0) + 1,
+      openCount: (existing?.openCount ?? 0) + (incrementOpen ? 1 : 0),
       firstOpenedAt: existing?.firstOpenedAt ?? now,
       lastOpenedAt: now,
       completion: completion > (existing?.completion ?? 0)
@@ -122,6 +170,18 @@ class LibraryService extends ChangeNotifier {
     );
     notifyListeners();
   }
+
+  /// Total reading time across all records, in seconds.
+  int get totalReadSeconds => _records.values
+      .fold(0, (int sum, ReadingRecord record) => sum + record.readSeconds);
+
+  /// Today's reading time, using the record's last-open day.
+  int readSecondsToday(DateTime now) => _records.values
+      .where((ReadingRecord record) =>
+          record.lastOpenedAt.year == now.year &&
+          record.lastOpenedAt.month == now.month &&
+          record.lastOpenedAt.day == now.day)
+      .fold(0, (int sum, ReadingRecord record) => sum + record.readSeconds);
 
   void clearHistory() {
     _records.clear();

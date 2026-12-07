@@ -17,6 +17,7 @@ import '../../widgets/category_badge.dart';
 import '../../widgets/empty_state.dart';
 import '../../widgets/panel.dart';
 import '../../widgets/status_dot.dart';
+import 'reading_tracker.dart';
 
 class ArticlePage extends StatelessWidget {
   const ArticlePage({super.key, required this.articleId});
@@ -49,49 +50,57 @@ class ArticlePage extends StatelessWidget {
             children: <Widget>[
               _ArticleTopBar(store: store, article: article),
               Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.page,
-                    8,
-                    AppSpacing.page,
-                    40,
+                child: ReadingTracker(
+                  onReport: (int seconds, double completion) =>
+                      store.recordReading(
+                    article.id,
+                    readSeconds: seconds,
+                    completion: completion,
                   ),
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 1160),
-                      child: LayoutBuilder(
-                        builder: (
-                          BuildContext context,
-                          BoxConstraints constraints,
-                        ) {
-                          final Widget content = _ArticleBody(
-                            store: store,
-                            article: article,
-                          );
-                          final Widget sidebar = _ArticleSidebar(
-                            store: store,
-                            article: article,
-                            source: source,
-                            related: related,
-                          );
-                          if (constraints.maxWidth >= 980) {
-                            return Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.page,
+                      8,
+                      AppSpacing.page,
+                      40,
+                    ),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 1160),
+                        child: LayoutBuilder(
+                          builder: (
+                            BuildContext context,
+                            BoxConstraints constraints,
+                          ) {
+                            final Widget content = _ArticleBody(
+                              store: store,
+                              article: article,
+                            );
+                            final Widget sidebar = _ArticleSidebar(
+                              store: store,
+                              article: article,
+                              source: source,
+                              related: related,
+                            );
+                            if (constraints.maxWidth >= 980) {
+                              return Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: <Widget>[
+                                  Expanded(flex: 3, child: content),
+                                  const SizedBox(width: 24),
+                                  SizedBox(width: 300, child: sidebar),
+                                ],
+                              );
+                            }
+                            return Column(
                               children: <Widget>[
-                                Expanded(flex: 3, child: content),
-                                const SizedBox(width: 24),
-                                SizedBox(width: 300, child: sidebar),
+                                content,
+                                const SizedBox(height: 24),
+                                sidebar,
                               ],
                             );
-                          }
-                          return Column(
-                            children: <Widget>[
-                              content,
-                              const SizedBox(height: 24),
-                              sidebar,
-                            ],
-                          );
-                        },
+                          },
+                        ),
                       ),
                     ),
                   ),
