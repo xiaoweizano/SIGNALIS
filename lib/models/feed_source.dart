@@ -1,6 +1,19 @@
 enum SourceKind { rss, atom, github, manual }
 
-enum SourceHealth { online, degraded, offline, disabled }
+enum SourceHealth {
+  online('在线', 'Online'),
+  degraded('降级', 'Degraded'),
+  offline('离线', 'Offline'),
+  disabled('已停用', 'Disabled');
+
+  const SourceHealth(this.label, this.labelEn);
+
+  final String label;
+  final String labelEn;
+
+  String labelFor(String languageCode) =>
+      languageCode == 'en' ? labelEn : label;
+}
 
 class FeedSource {
   const FeedSource({

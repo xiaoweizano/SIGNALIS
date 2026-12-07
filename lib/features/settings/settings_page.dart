@@ -1,6 +1,8 @@
 // ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../../core/strings.dart';
+
 import 'dart:io';
 
 import '../../core/app_paths.dart';
@@ -30,16 +32,16 @@ class SettingsPage extends StatelessWidget {
         AppSpacing.page,
       ),
       children: <Widget>[
-        const PageHeader(
-          title: '设置',
-          subtitle: '订阅源、Provider、存储与应用信息。密钥只通过安全存储接口处理。',
+        PageHeader(
+          title: AppStrings.ofContext(context).settingsTitle,
+          subtitle: AppStrings.ofContext(context).settingsSubtitle,
         ),
         SignalisPanel(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               SectionHeader(
-                title: '订阅源',
+                title: AppStrings.ofContext(context).sources,
                 subtitle: store.usingLiveData
                     ? '启用中的 RSS/Atom 源会按顺序抓取；支持 ETag/Last-Modified 增量更新'
                     : '内置演示源；点击“扫描信号”抓取真实 RSS，演示数据会被替换',
@@ -52,12 +54,14 @@ class SettingsPage extends StatelessWidget {
                         store.scanning ? Icons.sync : Icons.refresh,
                         size: 16,
                       ),
-                      label: Text(store.scanning ? '同步中' : '同步全部'),
+                      label: Text(store.scanning
+                          ? AppStrings.ofContext(context).syncing
+                          : AppStrings.ofContext(context).syncAll),
                     ),
                     OutlinedButton.icon(
                       onPressed: () => _showAddSource(context, store),
-                      icon: const Icon(Icons.add, size: 16),
-                      label: const Text('添加来源'),
+                      icon: Icon(Icons.add, size: 16),
+                      label: Text(AppStrings.ofContext(context).addSource),
                     ),
                     PopupMenuButton<String>(
                       tooltip: 'OPML',
@@ -138,7 +142,7 @@ class SettingsPage extends StatelessWidget {
                         onChanged: (_) => store.toggleSource(source.id),
                       ),
                       IconButton(
-                        tooltip: '删除订阅源',
+                        tooltip: AppStrings.ofContext(context).deleteSource,
                         onPressed: () => store.removeSource(source.id),
                         icon: const Icon(Icons.delete_outline, size: 16),
                         color: AppColors.mutedSteel,
@@ -154,8 +158,8 @@ class SettingsPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              const SectionHeader(
-                title: '翻译与 AI',
+              SectionHeader(
+                title: AppStrings.ofContext(context).translationAi,
                 subtitle: '翻译 Provider、目标语言与密钥（Phase 3）',
               ),
               const SizedBox(height: 6),
@@ -170,8 +174,8 @@ class SettingsPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              const SectionHeader(
-                title: '存储与安全',
+              SectionHeader(
+                title: AppStrings.ofContext(context).storageSecurity,
                 subtitle: '本地优先；密钥不写入普通 JSON',
               ),
               const SizedBox(height: 10),
@@ -219,23 +223,54 @@ class SettingsPage extends StatelessWidget {
                 ),
               ),
               const Divider(height: 1, color: AppColors.panelBorder),
-              const ListTile(
-                leading: Icon(
+              ListTile(
+                leading: const Icon(
+                  Icons.translate,
+                  color: AppColors.iceCyan,
+                  size: 20,
+                ),
+                title: Text(
+                  AppStrings.ofContext(context).languageLabel,
+                  style: AppType.body,
+                ),
+                trailing: SegmentedButton<AppLanguage>(
+                  showSelectedIcon: false,
+                  segments: const <ButtonSegment<AppLanguage>>[
+                    ButtonSegment<AppLanguage>(
+                      value: AppLanguage.zh,
+                      label: Text('中文'),
+                    ),
+                    ButtonSegment<AppLanguage>(
+                      value: AppLanguage.en,
+                      label: Text('EN'),
+                    ),
+                  ],
+                  selected: <AppLanguage>{store.language},
+                  onSelectionChanged: (Set<AppLanguage> selection) =>
+                      store.setLanguage(selection.first),
+                ),
+              ),
+              const Divider(height: 1, color: AppColors.panelBorder),
+              ListTile(
+                leading: const Icon(
                   Icons.dark_mode_outlined,
                   color: AppColors.mutedSteel,
                   size: 20,
                 ),
-                title: Text('外观', style: AppType.body),
-                subtitle: Text('SIGNALIS 深空主题（dark-only）', style: AppType.meta),
+                title: Text(AppStrings.ofContext(context).appearance,
+                    style: AppType.body),
+                subtitle: Text(AppStrings.ofContext(context).darkThemeHint,
+                    style: AppType.meta),
               ),
               const Divider(height: 1, color: AppColors.panelBorder),
-              const ListTile(
-                leading: Icon(
+              ListTile(
+                leading: const Icon(
                   Icons.terminal,
                   color: AppColors.mutedSteel,
                   size: 20,
                 ),
-                title: Text('构建信息', style: AppType.body),
+                title: Text(AppStrings.ofContext(context).buildInfo,
+                    style: AppType.body),
                 subtitle: Text(
                   'SIGNALIS 1.0.0+1 · Flutter 3.50.1 · Phase 1',
                   style: AppType.meta,

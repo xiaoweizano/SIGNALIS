@@ -1,18 +1,22 @@
 enum SignalCategory {
-  ai('AI 与模型'),
-  quantum('量子计算'),
-  robotics('机器人与具身智能'),
-  space('航天'),
-  biotech('生物科技'),
-  energy('能源'),
-  chips('半导体'),
-  security('安全'),
-  climate('气候科技'),
-  other('其他');
+  ai('AI 与模型', 'AI & Models'),
+  quantum('量子计算', 'Quantum'),
+  robotics('机器人与具身智能', 'Robotics'),
+  space('航天', 'Space'),
+  biotech('生物科技', 'Biotech'),
+  energy('能源', 'Energy'),
+  chips('半导体', 'Semiconductors'),
+  security('安全', 'Security'),
+  climate('气候科技', 'Climate Tech'),
+  other('其他', 'Other');
 
-  const SignalCategory(this.label);
+  const SignalCategory(this.label, this.labelEn);
 
   final String label;
+  final String labelEn;
+
+  String labelFor(String languageCode) =>
+      languageCode == 'en' ? labelEn : label;
 }
 
 class Article {

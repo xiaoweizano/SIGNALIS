@@ -1,6 +1,18 @@
 enum BriefingKind { ruleBased, ai }
 
-enum BriefingStatus { draft, published, archived }
+enum BriefingStatus {
+  draft('草稿', 'Draft'),
+  published('已发布', 'Published'),
+  archived('已归档', 'Archived');
+
+  const BriefingStatus(this.label, this.labelEn);
+
+  final String label;
+  final String labelEn;
+
+  String labelFor(String languageCode) =>
+      languageCode == 'en' ? labelEn : label;
+}
 
 class Briefing {
   const Briefing({

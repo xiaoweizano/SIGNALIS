@@ -1,5 +1,7 @@
 // ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart';
+import '../../core/strings.dart';
+import '../../core/language_scope.dart';
 
 import '../../core/navigation.dart';
 import '../../models/article.dart';
@@ -39,13 +41,15 @@ class DiscoverPage extends StatelessWidget {
             delegate: SliverChildListDelegate(<Widget>[
               PageHeader(
                 title: '发现',
-                subtitle: '从噪声中提取高价值技术信号，按分类、来源与置信度筛选。',
+                subtitle: AppStrings.ofContext(context).discoverSubtitle,
                 actions: <Widget>[
                   if (store.query.isNotEmpty)
                     OutlinedButton.icon(
                       onPressed: () => store.setQuery(''),
                       icon: const Icon(Icons.close, size: 16),
-                      label: Text('清除 “${store.query}”'),
+                      label: Text(
+                        '${AppStrings.ofContext(context).clearSearch} “${store.query}”',
+                      ),
                     ),
                 ],
               ),
@@ -54,7 +58,7 @@ class DiscoverPage extends StatelessWidget {
                 child: Row(
                   children: <Widget>[
                     _CategoryFilter(
-                      label: '全部',
+                      label: AppStrings.ofContext(context).all,
                       count: store.articles.length,
                       selected: store.category == null,
                       onTap: () => store.selectCategory(null),
@@ -75,14 +79,22 @@ class DiscoverPage extends StatelessWidget {
               const SizedBox(height: 16),
               Row(
                 children: <Widget>[
-                  Text('${results.length} 条信号', style: AppType.section),
+                  Text(
+                      AppStrings.ofContext(context)
+                          .signalsCount(results.length),
+                      style: AppType.section),
                   const SizedBox(width: 10),
                   Text(
-                    store.category == null ? '全部领域' : store.category!.label,
+                    store.category == null
+                        ? AppStrings.ofContext(context).allDomains
+                        : store.category!.labelFor(
+                            AppLanguageScope.languageOf(context).code,
+                          ),
                     style: AppType.meta,
                   ),
                   const Spacer(),
-                  Text('按发布时间排序', style: AppType.meta),
+                  Text(AppStrings.ofContext(context).sortByTime,
+                      style: AppType.meta),
                 ],
               ),
               const SizedBox(height: 14),
@@ -94,9 +106,9 @@ class DiscoverPage extends StatelessWidget {
             hasScrollBody: false,
             child: SignalEmptyState(
               icon: Icons.radar,
-              title: '没有匹配的信号',
-              message: '调整分类或清除搜索关键词后重试。',
-              actionLabel: '清除筛选',
+              title: AppStrings.ofContext(context).noMatch,
+              message: AppStrings.ofContext(context).noMatchHint,
+              actionLabel: AppStrings.ofContext(context).clearFilters,
               onAction: () {
                 store.setQuery('');
                 store.selectCategory(null);

@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import '../core/app_paths.dart';
 import '../core/clock.dart';
 import '../core/stable_hash.dart';
+import '../core/strings.dart';
 import '../data/local/json_file_store.dart';
 import '../data/local/local_snapshot_store.dart';
 import '../data/local/ai_summary_store.dart';
@@ -107,6 +108,18 @@ class AppStore extends ChangeNotifier {
   TranslationSettings _translation = const TranslationSettings();
   Timer? _settingsSaveTimer;
   bool _settingsLoaded = false;
+  AppLanguage _language = AppLanguage.zh;
+
+  AppLanguage get language => _language;
+
+  void setLanguage(AppLanguage value) {
+    if (_language == value) {
+      return;
+    }
+    _language = value;
+    notifyListeners();
+    _scheduleSettingsSave();
+  }
 
   AppSection _section = AppSection.today;
   String _query = '';
@@ -1118,6 +1131,13 @@ class AppStore extends ChangeNotifier {
       _settingsLoaded = true;
       return;
     }
+    final Object? language = data['language'];
+    if (language is String) {
+      _language = AppLanguage.values.firstWhere(
+        (AppLanguage value) => value.name == language,
+        orElse: () => AppLanguage.zh,
+      );
+    }
     final Object? translation = data['translation'];
     if (translation is Map<String, dynamic>) {
       _translation = _translation.copyWith(
@@ -1145,6 +1165,7 @@ class AppStore extends ChangeNotifier {
       try {
         _settingsStore.write(<String, dynamic>{
           'version': 1,
+          'language': _language.name,
           'translation': <String, dynamic>{
             'providerId': _translation.providerId,
             'targetLanguage': _translation.targetLanguage,

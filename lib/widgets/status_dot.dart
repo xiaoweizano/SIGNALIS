@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart';
+import '../core/language_scope.dart';
 
 import '../models/feed_source.dart';
 import '../theme/tokens.dart';
@@ -43,22 +44,10 @@ class StatusDot extends StatelessWidget {
         ),
         if (showLabel) ...<Widget>[
           const SizedBox(width: 8),
-          Text(_label(health), style: AppType.meta),
+          Text(health.labelFor(AppLanguageScope.languageOf(context).code),
+              style: AppType.meta),
         ],
       ],
     );
-  }
-
-  String _label(SourceHealth health) {
-    switch (health) {
-      case SourceHealth.online:
-        return '在线';
-      case SourceHealth.degraded:
-        return '降级';
-      case SourceHealth.offline:
-        return '离线';
-      case SourceHealth.disabled:
-        return '已停用';
-    }
   }
 }

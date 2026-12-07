@@ -1,6 +1,8 @@
 // ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../../core/strings.dart';
+
 import '../../core/formatters.dart';
 import '../../models/article.dart';
 import '../../models/feed_source.dart';
@@ -29,12 +31,12 @@ class ArticlePage extends StatelessWidget {
     final AppStore store = SignalisScope.watch(context);
     final Article? article = store.articleById(articleId);
     if (article == null) {
-      return const Scaffold(
+      return Scaffold(
         body: BrandBackground(
           child: SignalEmptyState(
             icon: Icons.article_outlined,
-            title: '信号不存在',
-            message: '它可能已被归档或移除。',
+            title: AppStrings.ofContext(context).articleMissing,
+            message: AppStrings.ofContext(context).articleMissingHint,
           ),
         ),
       );
@@ -130,7 +132,7 @@ class _ArticleTopBar extends StatelessWidget {
       child: Row(
         children: <Widget>[
           IconButton(
-            tooltip: '返回',
+            tooltip: AppStrings.ofContext(context).back,
             onPressed: () => Navigator.of(context).maybePop(),
             icon: const Icon(Icons.arrow_back, size: 20),
             color: AppColors.silver,
@@ -139,7 +141,9 @@ class _ArticleTopBar extends StatelessWidget {
           const BrandLogo(size: 28, showWordmark: true),
           const Spacer(),
           IconButton(
-            tooltip: store.isFavorite(article.id) ? '取消收藏' : '收藏',
+            tooltip: store.isFavorite(article.id)
+                ? AppStrings.ofContext(context).unfavorite
+                : AppStrings.ofContext(context).favorite,
             onPressed: () => store.toggleFavorite(article.id),
             icon: Icon(
               store.isFavorite(article.id)
@@ -152,7 +156,9 @@ class _ArticleTopBar extends StatelessWidget {
                 : AppColors.mutedSteel,
           ),
           IconButton(
-            tooltip: store.isReadLater(article.id) ? '移出稍后读' : '稍后读',
+            tooltip: store.isReadLater(article.id)
+                ? AppStrings.ofContext(context).removeReadLater
+                : AppStrings.ofContext(context).readLater,
             onPressed: () => store.toggleReadLater(article.id),
             icon: Icon(
               store.isReadLater(article.id)
@@ -191,7 +197,7 @@ class _ArticleBody extends StatelessWidget {
             SignalCategoryBadge(category: article.category),
             const SizedBox(width: 10),
             Text(
-              '${article.sourceName} · ${formatRelativeTime(article.publishedAt)} · ${article.readingMinutes} 分钟阅读',
+              '${article.sourceName} · ${formatRelativeTime(article.publishedAt)} · ${AppStrings.ofContext(context).readMinutes(article.readingMinutes)}',
               style: AppType.meta,
             ),
           ],
@@ -211,7 +217,9 @@ class _ArticleBody extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           color: AppColors.deepSpace,
           child: Text(
-            article.summary.isEmpty ? '来源未提供摘要。' : article.summary,
+            article.summary.isEmpty
+                ? AppStrings.ofContext(context).noSummary
+                : article.summary,
             style: AppType.body.copyWith(
               fontSize: 15,
               height: 1.8,
@@ -305,7 +313,7 @@ class _ArticleSidebar extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text('来源', style: AppType.label),
+              Text(AppStrings.ofContext(context).source, style: AppType.label),
               const SizedBox(height: 10),
               if (source == null)
                 Text(article.sourceName, style: AppType.section)
@@ -345,7 +353,8 @@ class _ArticleSidebar extends StatelessWidget {
               Text('相关信号', style: AppType.label),
               const SizedBox(height: 10),
               if (related.isEmpty)
-                Text('暂无关联信号', style: AppType.meta)
+                Text(AppStrings.ofContext(context).noRelated,
+                    style: AppType.meta)
               else
                 for (final Article item in related)
                   Padding(
@@ -649,7 +658,7 @@ class _TopicButton extends StatelessWidget {
     return OutlinedButton.icon(
       onPressed: () => _open(context),
       icon: const Icon(Icons.topic_outlined, size: 16),
-      label: const Text('加入专题'),
+      label: Text(AppStrings.ofContext(context).addToTopic),
     );
   }
 

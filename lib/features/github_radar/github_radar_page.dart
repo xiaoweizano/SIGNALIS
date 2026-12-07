@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart';
+import '../../core/strings.dart';
 
 import '../../models/app_section.dart';
 import '../../models/repo.dart';
@@ -50,7 +51,9 @@ class _GitHubRadarPageState extends State<GitHubRadarPage> {
                   store.githubLoading ? null : () => store.refreshGitHub(),
               icon: Icon(store.githubLoading ? Icons.sync : Icons.refresh,
                   size: 16),
-              label: Text(store.githubLoading ? '加载中' : '刷新 Radar'),
+              label: Text(store.githubLoading
+                  ? AppStrings.ofContext(context).loading
+                  : AppStrings.ofContext(context).refreshRadar),
             ),
             OutlinedButton.icon(
               onPressed: () => store.selectSection(AppSection.settings),
@@ -64,19 +67,19 @@ class _GitHubRadarPageState extends State<GitHubRadarPage> {
           child: Row(
             children: <Widget>[
               _FilterChip(
-                label: 'Trending',
+                label: AppStrings.ofContext(context).trending,
                 selected: _filter == _RepoFilter.trending,
                 onTap: () => setState(() => _filter = _RepoFilter.trending),
               ),
               const SizedBox(width: 8),
               _FilterChip(
-                label: '新项目',
+                label: AppStrings.ofContext(context).freshRepos,
                 selected: _filter == _RepoFilter.fresh,
                 onTap: () => setState(() => _filter = _RepoFilter.fresh),
               ),
               const SizedBox(width: 8),
               _FilterChip(
-                label: '已关注',
+                label: AppStrings.ofContext(context).following,
                 selected: _filter == _RepoFilter.following,
                 onTap: () => setState(() => _filter = _RepoFilter.following),
               ),
@@ -84,13 +87,14 @@ class _GitHubRadarPageState extends State<GitHubRadarPage> {
           ),
         ),
         const SizedBox(height: 16),
-        Text('${repos.length} 个仓库', style: AppType.section),
+        Text(AppStrings.ofContext(context).reposCount(repos.length),
+            style: AppType.section),
         const SizedBox(height: 12),
         if (repos.isEmpty)
-          const SignalEmptyState(
+          SignalEmptyState(
             icon: Icons.hub_outlined,
-            title: '还没有关注仓库',
-            message: '切换 Trending 或新项目，关注几个仓库后在这里查看增长。',
+            title: AppStrings.ofContext(context).noFollowed,
+            message: AppStrings.ofContext(context).noFollowedHint,
           )
         else
           LayoutBuilder(

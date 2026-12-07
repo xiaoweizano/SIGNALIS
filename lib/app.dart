@@ -5,6 +5,7 @@ import 'data/local/json_file_store.dart';
 import 'core/app_paths.dart';
 import 'shell/app_shell.dart';
 import 'state/app_store.dart';
+import 'core/language_scope.dart';
 import 'state/scope.dart';
 import 'theme/theme.dart';
 
@@ -44,11 +45,17 @@ class _SignalisAppState extends State<SignalisApp> {
   Widget build(BuildContext context) {
     return SignalisScope(
       store: _store,
-      child: MaterialApp(
-        title: 'SIGNALIS',
-        debugShowCheckedModeBanner: false,
-        theme: buildSignalisTheme(),
-        home: const AppShell(),
+      child: AnimatedBuilder(
+        animation: _store,
+        builder: (BuildContext context, Widget? _) => AppLanguageScope(
+          language: _store.language,
+          child: MaterialApp(
+            title: 'SIGNALIS',
+            debugShowCheckedModeBanner: false,
+            theme: buildSignalisTheme(),
+            home: const AppShell(),
+          ),
+        ),
       ),
     );
   }

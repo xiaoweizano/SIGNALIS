@@ -1,6 +1,8 @@
 // ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../../core/strings.dart';
+
 import '../../models/article.dart';
 import '../../models/briefing.dart';
 import '../../services/briefing/briefing_store.dart';
@@ -38,19 +40,21 @@ class _BriefingPageState extends State<BriefingPage> {
       ),
       children: <Widget>[
         PageHeader(
-          title: '每日简报',
-          subtitle: '规则与 AI 两种生成方式、编辑、归档与导出（Markdown / 文本 / HTML / JSON）。',
+          title: AppStrings.ofContext(context).briefingTitle,
+          subtitle: AppStrings.ofContext(context).briefingSubtitle,
           actions: <Widget>[
             OutlinedButton.icon(
               onPressed: () => _generateRule(context, store),
               icon: const Icon(Icons.rule, size: 16),
-              label: const Text('规则生成'),
+              label: Text(AppStrings.ofContext(context).generateRule),
             ),
             FilledButton.tonalIcon(
               onPressed: _aiLoading ? null : () => _generateAi(context, store),
               icon: Icon(_aiLoading ? Icons.hourglass_top : Icons.auto_awesome,
                   size: 16),
-              label: Text(_aiLoading ? 'AI 生成中' : 'AI 生成'),
+              label: Text(_aiLoading
+                  ? AppStrings.ofContext(context).aiGenerating
+                  : AppStrings.ofContext(context).generateAi),
             ),
           ],
         ),
@@ -78,10 +82,10 @@ class _BriefingPageState extends State<BriefingPage> {
         if (selected == null)
           SignalEmptyState(
             icon: Icons.article_outlined,
-            title: '还没有简报',
+            title: AppStrings.ofContext(context).noBriefing,
             message: '选择“规则生成”从今日高置信信号生成日报，或使用 AI 生成综述。'
                 '未配置 AI 密钥时会使用本地抽取式摘要。',
-            actionLabel: '生成规则日报',
+            actionLabel: AppStrings.ofContext(context).generateNow,
             onAction: () {
               store.generateBriefing();
             },
@@ -341,25 +345,25 @@ class _BriefingEditorState extends State<_BriefingEditor> {
                     widget.onStatus('已保存编辑。');
                   },
                   icon: const Icon(Icons.save_outlined, size: 16),
-                  label: const Text('保存'),
+                  label: Text(AppStrings.ofContext(context).save),
                 ),
                 OutlinedButton(
                   onPressed: () {
                     _controller.text = briefing.markdown;
                     setState(() => _editing = false);
                   },
-                  child: const Text('取消'),
+                  child: Text(AppStrings.ofContext(context).cancel),
                 ),
               ] else ...<Widget>[
                 OutlinedButton.icon(
                   onPressed: () => setState(() => _editing = true),
                   icon: const Icon(Icons.edit_outlined, size: 16),
-                  label: const Text('编辑'),
+                  label: Text(AppStrings.ofContext(context).edit),
                 ),
                 OutlinedButton.icon(
                   onPressed: () => _addSignal(context),
                   icon: const Icon(Icons.playlist_add, size: 16),
-                  label: const Text('追加信号'),
+                  label: Text(AppStrings.ofContext(context).appendSignal),
                 ),
                 OutlinedButton.icon(
                   onPressed: () {
@@ -367,7 +371,7 @@ class _BriefingEditorState extends State<_BriefingEditor> {
                     widget.onStatus('已发布。');
                   },
                   icon: const Icon(Icons.public, size: 16),
-                  label: const Text('发布'),
+                  label: Text(AppStrings.ofContext(context).publish),
                 ),
                 OutlinedButton.icon(
                   onPressed: () {
@@ -375,7 +379,7 @@ class _BriefingEditorState extends State<_BriefingEditor> {
                     widget.onStatus('已归档。');
                   },
                   icon: const Icon(Icons.archive_outlined, size: 16),
-                  label: const Text('归档'),
+                  label: Text(AppStrings.ofContext(context).archive),
                 ),
                 PopupMenuButton<ExportFormat>(
                   tooltip: '导出',
@@ -408,7 +412,8 @@ class _BriefingEditorState extends State<_BriefingEditor> {
                       children: <Widget>[
                         const Icon(Icons.ios_share, size: 16),
                         const SizedBox(width: 8),
-                        Text('导出', style: AppType.meta),
+                        Text(AppStrings.ofContext(context).export,
+                            style: AppType.meta),
                       ],
                     ),
                   ),
@@ -463,9 +468,9 @@ class _BriefingArchive extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const SectionHeader(
-            title: '归档',
-            subtitle: '按日期保存的简报',
+          SectionHeader(
+            title: AppStrings.ofContext(context).archiveTitle,
+            subtitle: AppStrings.ofContext(context).archiveSubtitle,
           ),
           const SizedBox(height: 10),
           if (briefings.isEmpty)

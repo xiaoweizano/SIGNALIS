@@ -17,6 +17,8 @@ import '../../widgets/radar_orbit.dart';
 import '../../widgets/signal_card.dart';
 import '../../widgets/stat_tile.dart';
 import '../../services/ai/ai_engine.dart';
+import '../../core/language_scope.dart';
+import '../../core/strings.dart';
 import '../../widgets/status_dot.dart';
 
 class TodayPage extends StatelessWidget {
@@ -37,13 +39,14 @@ class TodayPage extends StatelessWidget {
       ),
       children: <Widget>[
         PageHeader(
-          title: '今日情报',
-          subtitle: '${formatDate(AppClock.now())} · 从噪声中提取值得注意的技术信号',
+          title: AppStrings.ofContext(context).todayTitle,
+          subtitle:
+              '${formatDate(AppClock.now())} · ${AppStrings.ofContext(context).todaySubtitle}',
           actions: <Widget>[
             OutlinedButton.icon(
               onPressed: () => store.selectSection(AppSection.briefing),
               icon: const Icon(Icons.article_outlined, size: 16),
-              label: const Text('查看简报'),
+              label: Text(AppStrings.ofContext(context).viewBriefing),
             ),
           ],
         ),
@@ -55,34 +58,35 @@ class TodayPage extends StatelessWidget {
               width: 210,
               child: StatTile(
                 icon: Icons.sensors,
-                label: '今日信号',
+                label: AppStrings.ofContext(context).statSignals,
                 value: '${store.articles.length}',
-                hint: '来自 ${store.sources.length} 个订阅源',
+                hint:
+                    '${AppStrings.ofContext(context).statSignalsHint} ${store.sources.length}',
               ),
             ),
             SizedBox(
               width: 210,
               child: StatTile(
                 icon: Icons.bolt,
-                label: '高动量',
+                label: AppStrings.ofContext(context).statMomentum,
                 value: '${store.highMomentumCount}',
-                hint: '动量 ≥ +50%',
+                hint: AppStrings.ofContext(context).statMomentumHint,
               ),
             ),
             SizedBox(
               width: 210,
               child: StatTile(
                 icon: Icons.public,
-                label: '在线来源',
+                label: AppStrings.ofContext(context).statOnline,
                 value: '${store.onlineSourceCount}/${store.sources.length}',
-                hint: '同步健康度',
+                hint: AppStrings.ofContext(context).statOnlineHint,
               ),
             ),
             SizedBox(
               width: 210,
               child: StatTile(
                 icon: Icons.hub_outlined,
-                label: '关注仓库',
+                label: AppStrings.ofContext(context).statFollowed,
                 value: '${store.followedRepoCount}',
                 hint: 'GitHub Radar',
               ),
@@ -123,11 +127,11 @@ class TodayPage extends StatelessWidget {
         _AiInsightsRow(store: store),
         const SizedBox(height: AppSpacing.section),
         SectionHeader(
-          title: '今日高置信信号',
+          title: AppStrings.ofContext(context).topSignals,
           subtitle: '按证据置信度排序 · 打开可阅读摘要与关联信号',
           trailing: TextButton(
             onPressed: () => store.selectSection(AppSection.discover),
-            child: const Text('全部信号'),
+            child: Text(AppStrings.ofContext(context).allSignals),
           ),
         ),
         const SizedBox(height: 12),
@@ -200,7 +204,8 @@ class _RadarPanel extends StatelessWidget {
                       '${store.articles.length}',
                       style: AppType.metric.copyWith(fontSize: 40),
                     ),
-                    Text('ACTIVE SIGNALS', style: AppType.label),
+                    Text(AppStrings.ofContext(context).activeSignals,
+                        style: AppType.label),
                     const SizedBox(height: 6),
                     Text(
                       'DISCOVER · ANALYZE · ANTICIPATE',
@@ -496,7 +501,7 @@ class _EventsPanel extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${cluster.category.label} · ${cluster.articles.length} 条信号 · ${cluster.score.toStringAsFixed(0)} 分',
+                      '${cluster.category.labelFor(AppLanguageScope.languageOf(context).code)} · ${cluster.articles.length} 条信号 · ${cluster.score.toStringAsFixed(0)} 分',
                       style: AppType.meta,
                     ),
                   ],
@@ -585,7 +590,8 @@ class _TrendsPanel extends StatelessWidget {
                   children: <Widget>[
                     Expanded(
                       child: Text(
-                        trend.category.label,
+                        trend.category.labelFor(
+                            AppLanguageScope.languageOf(context).code),
                         style: AppType.body.copyWith(fontSize: 13),
                         overflow: TextOverflow.ellipsis,
                       ),

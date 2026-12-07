@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import '../../core/strings.dart';
+
 import '../../core/formatters.dart';
 import '../../core/navigation.dart';
 import '../article/reading_tracker.dart';
@@ -48,18 +50,18 @@ class _LibraryPageState extends State<LibraryPage> {
               0,
             ),
             child: PageHeader(
-              title: '资料库',
-              subtitle: '收藏、稍后阅读、标签、专题与阅读记录；标签与专题会持久化到本地。',
+              title: AppStrings.ofContext(context).libraryTitle,
+              subtitle: AppStrings.ofContext(context).librarySubtitle,
               actions: <Widget>[
                 OutlinedButton.icon(
                   onPressed: () => _export(context, store),
                   icon: const Icon(Icons.download_outlined, size: 16),
-                  label: const Text('导出备份'),
+                  label: Text(AppStrings.ofContext(context).exportBackup),
                 ),
                 OutlinedButton.icon(
                   onPressed: () => _import(context, store),
                   icon: const Icon(Icons.upload_outlined, size: 16),
-                  label: const Text('导入备份'),
+                  label: Text(AppStrings.ofContext(context).importBackup),
                 ),
               ],
             ),

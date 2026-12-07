@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart';
+import '../core/strings.dart';
 
 import '../core/formatters.dart';
 import '../models/repo.dart';
@@ -50,7 +51,9 @@ class RepoCard extends StatelessWidget {
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
                 child: Text(
-                  repo.followed ? '已关注' : '关注',
+                  repo.followed
+                      ? AppStrings.ofContext(context).following
+                      : AppStrings.ofContext(context).follow,
                   style: AppType.meta.copyWith(
                     color: repo.followed ? AppColors.iceCyan : AppColors.silver,
                   ),
@@ -93,7 +96,8 @@ class RepoCard extends StatelessWidget {
               else if (repo.starsPerDay > 0)
                 _RepoStat(
                   icon: Icons.speed,
-                  label: '+${repo.starsPerDay.round()} ★/天',
+                  label: AppStrings.ofContext(context)
+                      .starsPerDay(repo.starsPerDay.round()),
                   color: AppColors.iceCyan,
                 ),
             ],

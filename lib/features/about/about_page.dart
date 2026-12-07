@@ -1,6 +1,8 @@
 // ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../../core/strings.dart';
+
 import '../../theme/tokens.dart';
 import '../../theme/typography.dart';
 import '../../widgets/brand_background.dart';
@@ -51,7 +53,7 @@ class AboutPage extends StatelessWidget {
                           ),
                           const SizedBox(height: 18),
                           Text(
-                            'Personal Technology Intelligence Center',
+                            AppStrings.ofContext(context).positioning,
                             style: AppType.bodyMuted.copyWith(fontSize: 15),
                             textAlign: TextAlign.center,
                           ),
@@ -71,9 +73,10 @@ class AboutPage extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: <Widget>[
-                                const SectionHeader(
-                                  title: '关于本版本',
-                                  subtitle: 'Phase 1 · UI 与品牌系统',
+                                SectionHeader(
+                                  title: AppStrings.ofContext(context)
+                                      .aboutVersion,
+                                  subtitle: 'Phase 8',
                                 ),
                                 const SizedBox(height: 12),
                                 Text(

@@ -2,12 +2,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../core/language_scope.dart';
+
 import '../features/briefing/briefing_page.dart';
 import '../features/discover/discover_page.dart';
 import '../features/github_radar/github_radar_page.dart';
 import '../features/library/library_page.dart';
 import '../features/settings/settings_page.dart';
 import '../features/today/today_page.dart';
+import '../core/strings.dart';
+
 import '../models/app_section.dart';
 import '../state/app_store.dart';
 import '../state/scope.dart';
@@ -71,7 +75,8 @@ class AppShell extends StatelessWidget {
                         _CommandBar(store: store, wide: wide),
                         if (store.scanning)
                           Semantics(
-                            label: '信号扫描进度',
+                            label:
+                                AppStrings.ofContext(context).scanProgressLabel,
                             value: '${(store.scanProgress * 100).round()}%',
                             child: Padding(
                               padding: const EdgeInsets.symmetric(
@@ -162,14 +167,18 @@ class _SideRail extends StatelessWidget {
               (AppSection section) => NavigationRailDestination(
                 icon: Icon(
                   section.icon,
-                  semanticLabel: section.label,
+                  semanticLabel: section.labelFor(
+                    AppLanguageScope.languageOf(context).code,
+                  ),
                 ),
                 selectedIcon: Icon(
                   section.icon,
                   color: AppColors.iceCyan,
                 ),
                 label: Text(
-                  section.label,
+                  section.labelFor(
+                    AppLanguageScope.languageOf(context).code,
+                  ),
                   style: AppType.label.copyWith(fontSize: 9.5),
                 ),
               ),
@@ -200,14 +209,18 @@ class _BottomNav extends StatelessWidget {
               icon: Icon(
                 section.icon,
                 size: 22,
-                semanticLabel: section.label,
+                semanticLabel: section.labelFor(
+                  AppLanguageScope.languageOf(context).code,
+                ),
               ),
               selectedIcon: Icon(
                 section.icon,
                 size: 22,
                 color: AppColors.iceCyan,
               ),
-              label: section.label,
+              label: section.labelFor(
+                AppLanguageScope.languageOf(context).code,
+              ),
             ),
           )
           .toList(),
@@ -256,7 +269,7 @@ class _CommandBarState extends State<_CommandBar> {
         style: AppType.body.copyWith(fontSize: 13.5),
         cursorColor: AppColors.iceCyan,
         decoration: InputDecoration(
-          hintText: '搜索信号、来源、标签…',
+          hintText: AppStrings.ofContext(context).searchHint,
           hintStyle: AppType.meta,
           prefixIcon: const Icon(
             Icons.search,
@@ -266,7 +279,7 @@ class _CommandBarState extends State<_CommandBar> {
           suffixIcon: store.query.isEmpty
               ? null
               : IconButton(
-                  tooltip: '清除搜索',
+                  tooltip: AppStrings.ofContext(context).clearSearch,
                   icon: const Icon(Icons.close, size: 17),
                   color: AppColors.mutedSteel,
                   onPressed: () {
@@ -351,11 +364,13 @@ class _CommandBarState extends State<_CommandBar> {
                 store.scanning ? Icons.sync : Icons.radar,
                 size: 18,
               ),
-              label: Text(store.scanning ? '扫描中' : '扫描信号'),
+              label: Text(store.scanning
+                  ? AppStrings.ofContext(context).scanning
+                  : AppStrings.ofContext(context).scanSignals),
             )
           else
             IconButton.filledTonal(
-              tooltip: '扫描信号',
+              tooltip: AppStrings.ofContext(context).scanSignals,
               onPressed: store.scanning ? null : store.syncSources,
               icon: Icon(store.scanning ? Icons.sync : Icons.radar, size: 19),
             ),
@@ -381,7 +396,7 @@ class _AlertButton extends StatelessWidget {
       clipBehavior: Clip.none,
       children: <Widget>[
         IconButton(
-          tooltip: '提醒与保存',
+          tooltip: AppStrings.ofContext(context).navLibrary,
           onPressed: () => store.selectSection(AppSection.library),
           icon: const Icon(Icons.notifications_none, size: 20),
           color: AppColors.mutedSteel,
