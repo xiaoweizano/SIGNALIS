@@ -1,6 +1,7 @@
 // ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../../core/language_scope.dart';
 import '../../core/strings.dart';
 
 import '../../models/article.dart';
@@ -136,7 +137,8 @@ class _BriefingPageState extends State<BriefingPage> {
   Future<void> _generateRule(BuildContext context, AppStore store) async {
     await store.generateBriefing();
     if (mounted) {
-      setState(() => _statusMessage = '已生成规则日报。');
+      setState(() =>
+          _statusMessage = AppStrings.ofContext(context).generatedRuleMsg);
     }
   }
 
@@ -152,7 +154,8 @@ class _BriefingPageState extends State<BriefingPage> {
       }
     } catch (error) {
       if (mounted) {
-        setState(() => _statusMessage = 'AI 生成失败：$error');
+        setState(() => _statusMessage =
+            '${AppStrings.ofContext(context).aiFailed}: $error');
       }
     } finally {
       if (mounted) {
@@ -176,7 +179,7 @@ class _BriefingPageState extends State<BriefingPage> {
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('关闭'),
+            child: Text(AppStrings.ofContext(context).close),
           ),
         ],
       ),
@@ -225,7 +228,8 @@ class _BriefingEditorState extends State<_BriefingEditor> {
               .toList();
           return AlertDialog(
             backgroundColor: AppColors.deepSpace,
-            title: Text('追加信号到简报', style: AppType.section),
+            title: Text(AppStrings.ofContext(context).addSignalToBriefing,
+                style: AppType.section),
             content: SizedBox(
               width: 560,
               height: 420,
@@ -235,8 +239,8 @@ class _BriefingEditorState extends State<_BriefingEditor> {
                     controller: query,
                     style: AppType.body.copyWith(fontSize: 13),
                     onChanged: (_) => setState(() {}),
-                    decoration: const InputDecoration(
-                      hintText: '搜索标题…',
+                    decoration: InputDecoration(
+                      hintText: AppStrings.ofContext(context).searchTitles,
                       isDense: true,
                       border: OutlineInputBorder(),
                     ),
@@ -262,7 +266,8 @@ class _BriefingEditorState extends State<_BriefingEditor> {
                               widget.briefing.id,
                               article,
                             );
-                            widget.onStatus('已追加：${article.title}');
+                            widget.onStatus(AppStrings.ofContext(context)
+                                .appendedMsg(article.title));
                             Navigator.of(context).pop();
                           },
                         );
@@ -275,7 +280,7 @@ class _BriefingEditorState extends State<_BriefingEditor> {
             actions: <Widget>[
               TextButton(
                 onPressed: () => Navigator.of(context).pop(),
-                child: const Text('关闭'),
+                child: Text(AppStrings.ofContext(context).close),
               ),
             ],
           );
@@ -311,7 +316,8 @@ class _BriefingEditorState extends State<_BriefingEditor> {
           ),
           const SizedBox(height: 6),
           Text(
-            '${briefing.articleIds.length} 条信号 · 创建于 ${briefing.createdAt}',
+            AppStrings.ofContext(context)
+                .metaLine(briefing.articleIds.length, '${briefing.createdAt}'),
             style: AppType.meta,
           ),
           const SizedBox(height: 16),
@@ -322,9 +328,9 @@ class _BriefingEditorState extends State<_BriefingEditor> {
               minLines: 18,
               style:
                   AppType.body.copyWith(fontFamily: 'monospace', fontSize: 13),
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: 'Markdown 编辑',
+              decoration: InputDecoration(
+                border: const OutlineInputBorder(),
+                labelText: AppStrings.ofContext(context).markdownEditor,
               ),
             )
           else
@@ -342,7 +348,7 @@ class _BriefingEditorState extends State<_BriefingEditor> {
                       _controller.text,
                     );
                     setState(() => _editing = false);
-                    widget.onStatus('已保存编辑。');
+                    widget.onStatus(AppStrings.ofContext(context).editSaved);
                   },
                   icon: const Icon(Icons.save_outlined, size: 16),
                   label: Text(AppStrings.ofContext(context).save),
@@ -368,7 +374,7 @@ class _BriefingEditorState extends State<_BriefingEditor> {
                 OutlinedButton.icon(
                   onPressed: () {
                     widget.store.publishBriefing(briefing.id);
-                    widget.onStatus('已发布。');
+                    widget.onStatus(AppStrings.ofContext(context).publishedMsg);
                   },
                   icon: const Icon(Icons.public, size: 16),
                   label: Text(AppStrings.ofContext(context).publish),
@@ -376,7 +382,7 @@ class _BriefingEditorState extends State<_BriefingEditor> {
                 OutlinedButton.icon(
                   onPressed: () {
                     widget.store.archiveBriefing(briefing.id);
-                    widget.onStatus('已归档。');
+                    widget.onStatus(AppStrings.ofContext(context).archivedMsg);
                   },
                   icon: const Icon(Icons.archive_outlined, size: 16),
                   label: Text(AppStrings.ofContext(context).archive),
@@ -387,14 +393,16 @@ class _BriefingEditorState extends State<_BriefingEditor> {
                     final String path =
                         await widget.store.exportBriefing(briefing, format);
                     if (context.mounted) {
-                      widget.onStatus('已导出：$path');
+                      widget.onStatus(
+                          AppStrings.ofContext(context).exportedTo(path));
                     }
                   },
                   itemBuilder: (BuildContext context) => ExportFormat.values
                       .map(
                         (ExportFormat format) => PopupMenuItem<ExportFormat>(
                           value: format,
-                          child: Text('导出 ${format.name.toUpperCase()}'),
+                          child: Text(AppStrings.ofContext(context)
+                              .exportFormat(format.name)),
                         ),
                       )
                       .toList(),
@@ -434,10 +442,17 @@ class _StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final String languageCode = AppLanguageScope.languageOf(context).code;
     final (String label, Color color) = switch (status) {
-      BriefingStatus.draft => ('草稿', AppColors.amber),
-      BriefingStatus.published => ('已发布', AppColors.success),
-      BriefingStatus.archived => ('已归档', AppColors.mutedSteel),
+      BriefingStatus.draft => (status.labelFor(languageCode), AppColors.amber),
+      BriefingStatus.published => (
+          status.labelFor(languageCode),
+          AppColors.success
+        ),
+      BriefingStatus.archived => (
+          status.labelFor(languageCode),
+          AppColors.mutedSteel
+        ),
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
@@ -474,7 +489,8 @@ class _BriefingArchive extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           if (briefings.isEmpty)
-            Text('暂无归档。', style: AppType.meta)
+            Text(AppStrings.ofContext(context).noArchiveItem,
+                style: AppType.meta)
           else
             for (final Briefing briefing in briefings)
               InkWell(

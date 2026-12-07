@@ -128,7 +128,7 @@ class TodayPage extends StatelessWidget {
         const SizedBox(height: AppSpacing.section),
         SectionHeader(
           title: AppStrings.ofContext(context).topSignals,
-          subtitle: '按证据置信度排序 · 打开可阅读摘要与关联信号',
+          subtitle: AppStrings.ofContext(context).topSignalsHint,
           trailing: TextButton(
             onPressed: () => store.selectSection(AppSection.discover),
             child: Text(AppStrings.ofContext(context).allSignals),
@@ -136,10 +136,10 @@ class TodayPage extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         if (top.isEmpty)
-          const SignalEmptyState(
+          SignalEmptyState(
             icon: Icons.sensors_off,
-            title: '暂无信号',
-            message: '接入订阅源后，今日信号会出现在这里。',
+            title: AppStrings.ofContext(context).noSignals,
+            message: AppStrings.ofContext(context).noSignalsHint,
           )
         else
           ...top.map(
@@ -238,7 +238,7 @@ class _RadarPanel extends StatelessWidget {
               const SizedBox(width: 8),
               Flexible(
                 child: Text(
-                  '雷达为支撑图形，不包含 Logo',
+                  AppStrings.ofContext(context).radarNote,
                   style: AppType.meta.copyWith(fontSize: 10.5),
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.right,
@@ -278,11 +278,11 @@ class _WatchlistPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           SectionHeader(
-            title: '关注脉冲',
-            subtitle: '收藏与稍后读的实时聚合',
+            title: AppStrings.ofContext(context).watchlist,
+            subtitle: AppStrings.ofContext(context).watchlistHint,
             trailing: TextButton(
               onPressed: () => store.selectSection(AppSection.library),
-              child: const Text('资料库'),
+              child: Text(AppStrings.ofContext(context).navLibrary),
             ),
           ),
           const SizedBox(height: 12),
@@ -385,11 +385,11 @@ class _SourceHealthPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           SectionHeader(
-            title: '订阅源健康',
-            subtitle: '抓取状态与今日产出',
+            title: AppStrings.ofContext(context).sourceHealth,
+            subtitle: AppStrings.ofContext(context).sourceHealthHint,
             trailing: TextButton(
               onPressed: () => store.selectSection(AppSection.settings),
-              child: const Text('管理'),
+              child: Text(AppStrings.ofContext(context).manage),
             ),
           ),
           const SizedBox(height: 10),
@@ -408,12 +408,14 @@ class _SourceHealthPanel extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '${source.articlesToday} 条',
+                    '${AppStrings.ofContext(context).itemsToday(source.articlesToday)}',
                     style: AppType.meta,
                   ),
                   const SizedBox(width: 10),
                   Text(
-                    source.health == SourceHealth.offline ? '需检查' : '正常',
+                    source.health == SourceHealth.offline
+                        ? AppStrings.ofContext(context).needsCheck
+                        : AppStrings.ofContext(context).healthy,
                     style: AppType.meta.copyWith(
                       color: sourceHealthColor(source.health),
                     ),
@@ -479,13 +481,14 @@ class _EventsPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const SectionHeader(
-            title: '事件聚合',
-            subtitle: '相似信号归并为事件',
+          SectionHeader(
+            title: AppStrings.ofContext(context).events,
+            subtitle: AppStrings.ofContext(context).eventsHint,
           ),
           const SizedBox(height: 10),
           if (clusters.isEmpty)
-            Text('暂无可以聚合的事件。', style: AppType.bodyMuted)
+            Text(AppStrings.ofContext(context).eventsEmpty,
+                style: AppType.bodyMuted)
           else
             for (final EventCluster cluster in clusters.take(3))
               Padding(
@@ -524,13 +527,14 @@ class _RecommendationsPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const SectionHeader(
-            title: '为你推荐',
-            subtitle: '基于阅读与收藏偏好',
+          SectionHeader(
+            title: AppStrings.ofContext(context).recommendations,
+            subtitle: AppStrings.ofContext(context).recHint,
           ),
           const SizedBox(height: 10),
           if (picks.isEmpty)
-            Text('读几条信号后，这里会出现个性化推荐。', style: AppType.bodyMuted)
+            Text(AppStrings.ofContext(context).recEmpty,
+                style: AppType.bodyMuted)
           else
             for (final Recommendation pick in picks.take(3))
               Padding(
@@ -549,7 +553,7 @@ class _RecommendationsPanel extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        '${pick.reason} · 匹配 ${(pick.score * 100).round()}%',
+                        '${AppStrings.ofContext(context).matchPercent((pick.score * 100).round())}',
                         style: AppType.meta.copyWith(
                           color: AppColors.iceCyan,
                         ),
@@ -575,13 +579,14 @@ class _TrendsPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const SectionHeader(
-            title: '领域趋势',
-            subtitle: '近 7 天 vs 前 7 天',
+          SectionHeader(
+            title: AppStrings.ofContext(context).trends,
+            subtitle: AppStrings.ofContext(context).trendHint,
           ),
           const SizedBox(height: 10),
           if (trends.isEmpty)
-            Text('暂无趋势数据。', style: AppType.bodyMuted)
+            Text(AppStrings.ofContext(context).trendEmpty,
+                style: AppType.bodyMuted)
           else
             for (final CategoryTrend trend in trends.take(4))
               Padding(

@@ -1,7 +1,9 @@
 // ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../../core/formatters.dart';
 import '../../core/strings.dart';
+import '../../services/rss/sync_failure_log.dart';
 
 import 'dart:io';
 
@@ -153,6 +155,66 @@ class SettingsPage extends StatelessWidget {
             ],
           ),
         ),
+        if (store.syncFailures.isNotEmpty) ...<Widget>[
+          const SizedBox(height: 16),
+          SignalisPanel(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                SectionHeader(
+                  title: AppStrings.ofContext(context).syncFailures,
+                  subtitle: AppStrings.ofContext(context).syncFailuresHint,
+                  trailing: TextButton(
+                    onPressed: store.clearSyncFailures,
+                    child: Text(AppStrings.ofContext(context).clearAll),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                for (final SyncFailure failure in store.syncFailures)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    child: Row(
+                      children: <Widget>[
+                        const Icon(Icons.error_outline,
+                            size: 15, color: AppColors.amber),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Text(
+                                failure.sourceName,
+                                style: AppType.body.copyWith(fontSize: 13),
+                              ),
+                              Text(
+                                '${failure.message} · ${formatRelativeTime(failure.at)}'
+                                '${failure.retryCount > 0 ? ' · ${AppStrings.ofContext(context).retry} ${failure.retryCount}' : ''}',
+                                style: AppType.meta,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        OutlinedButton(
+                          onPressed: store.retryingSourceId == failure.sourceId
+                              ? null
+                              : () => store.retrySource(failure.sourceId),
+                          child: Text(
+                            store.retryingSourceId == failure.sourceId
+                                ? AppStrings.ofContext(context).retrying
+                                : AppStrings.ofContext(context).retry,
+                            style: AppType.meta,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
         const SizedBox(height: 16),
         SignalisPanel(
           child: Column(
@@ -191,6 +253,23 @@ class SettingsPage extends StatelessWidget {
                     ? '文章来自真实 RSS 抓取并已写入本地缓存；断网时自动加载上次快照。'
                     : '文章与设置当前来自演示数据；点击“扫描信号”或“同步全部”接入真实 RSS。',
                 style: AppType.bodyMuted,
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                children: <Widget>[
+                  OutlinedButton.icon(
+                    onPressed: () => _exportFullBackup(context, store),
+                    icon: const Icon(Icons.archive_outlined, size: 16),
+                    label: Text(AppStrings.ofContext(context).fullBackup),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () => _importFullBackup(context, store),
+                    icon: const Icon(Icons.unarchive_outlined, size: 16),
+                    label: Text(AppStrings.ofContext(context).restoreBackup),
+                  ),
+                ],
               ),
             ],
           ),
@@ -894,6 +973,134 @@ Future<void> _handleOpml(
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('已导入 $added 个订阅源'),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+}
+
+Future<void> _exportFullBackup(BuildContext context, AppStore store) async {
+  try {
+    final String path = await store.exportFullBackup();
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('${AppStrings.ofContext(context).backupDone}: $path'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
+  } catch (error) {
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('$error'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
+  }
+}
+
+Future<void> _importFullBackup(BuildContext context, AppStore store) async {
+  final TextEditingController pathController = TextEditingController();
+  final TextEditingController content = TextEditingController();
+  String? error;
+  final int? restored = await showDialog<int>(
+    context: context,
+    builder: (BuildContext context) => StatefulBuilder(
+      builder: (BuildContext context, StateSetter setState) => AlertDialog(
+        backgroundColor: AppColors.deepSpace,
+        title: Text(
+          AppStrings.ofContext(context).restoreBackup,
+          style: AppType.section,
+        ),
+        content: SizedBox(
+          width: 560,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: TextField(
+                      controller: pathController,
+                      style: AppType.body.copyWith(fontSize: 13),
+                      decoration: InputDecoration(
+                        labelText: AppStrings.ofContext(context).restoreBackup,
+                        isDense: true,
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  OutlinedButton(
+                    onPressed: () async {
+                      final File file = File(pathController.text.trim());
+                      if (!await file.exists()) {
+                        setState(() =>
+                            error = AppStrings.ofContext(context).fileNotFound);
+                        return;
+                      }
+                      content.text = await file.readAsString();
+                      setState(() => error = null);
+                    },
+                    child: Text(AppStrings.ofContext(context).openFile),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: content,
+                maxLines: 6,
+                minLines: 4,
+                style: AppType.body
+                    .copyWith(fontFamily: 'monospace', fontSize: 12),
+                decoration: const InputDecoration(
+                  labelText: '或粘贴备份 JSON',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              if (error != null) ...<Widget>[
+                const SizedBox(height: 8),
+                Text(
+                  error!,
+                  style: AppType.meta.copyWith(color: AppColors.amber),
+                ),
+              ],
+            ],
+          ),
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(AppStrings.ofContext(context).cancel),
+          ),
+          FilledButton(
+            onPressed: () async {
+              final int? count = await store.importFullBackup(content.text);
+              if (count == null) {
+                setState(
+                    () => error = AppStrings.ofContext(context).invalidBackup);
+                return;
+              }
+              if (context.mounted) {
+                Navigator.of(context).pop(count);
+              }
+            },
+            child: Text(AppStrings.ofContext(context).restoreBackup),
+          ),
+        ],
+      ),
+    ),
+  );
+  pathController.dispose();
+  content.dispose();
+  if (restored != null && context.mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content:
+            Text('${AppStrings.ofContext(context).restoreDone} ($restored)'),
         behavior: SnackBarBehavior.floating,
       ),
     );

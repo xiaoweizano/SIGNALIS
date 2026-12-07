@@ -4,6 +4,8 @@
 
 #include "flutter/generated_plugin_registrant.h"
 
+#include "resource.h"
+
 FlutterWindow::FlutterWindow(const flutter::DartProject& project)
     : project_(project) {}
 
@@ -36,10 +38,26 @@ bool FlutterWindow::OnCreate() {
   // window is shown. It is a no-op if the first frame hasn't completed yet.
   flutter_controller_->ForceRedraw();
 
+  // System tray icon, menu and the `signalis/tray` method channel.
+  tray_controller_ = std::make_unique<TrayController>(this);
+  HICON icon = static_cast<HICON>(LoadImage(
+      GetModuleHandle(nullptr), MAKEINTRESOURCE(IDI_APP_ICON), IMAGE_ICON,
+      GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON),
+      LR_DEFAULTCOLOR));
+  if (icon == nullptr) {
+    icon = LoadIcon(GetModuleHandle(nullptr), MAKEINTRESOURCE(IDI_APP_ICON));
+  }
+  tray_controller_->Register(flutter_controller_->engine()->messenger(),
+                             GetHandle(), icon);
+
   return true;
 }
 
 void FlutterWindow::OnDestroy() {
+  if (tray_controller_) {
+    tray_controller_->RemoveIcon();
+    tray_controller_ = nullptr;
+  }
   if (flutter_controller_) {
     flutter_controller_ = nullptr;
   }
@@ -59,6 +77,11 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
     if (result) {
       return *result;
     }
+  }
+
+  if (tray_controller_ && message == TrayController::kCallbackMessage) {
+    tray_controller_->HandleTrayMessage(wparam, lparam);
+    return 0;
   }
 
   switch (message) {

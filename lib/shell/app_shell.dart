@@ -51,8 +51,37 @@ Map<ShortcutActivator, VoidCallback> shortcutMap(
   return map;
 }
 
-class AppShell extends StatelessWidget {
+class AppShell extends StatefulWidget {
   const AppShell({super.key});
+
+  @override
+  State<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<AppShell> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final AppStore store = SignalisScope.read(context);
+      store.updateTrayTooltip('SIGNALIS · SEE WHAT COMES NEXT.');
+      // Restore the window if the tray menu asked for it.
+      if (store.trayHiddenToTray) {
+        store.restoreFromTray();
+      }
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant AppShell oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final AppStore store = SignalisScope.read(context);
+    if (!store.trayHiddenToTray) {
+      // Tray "show/briefing/settings" events clear the hidden flag; ensure the
+      // native window is visible again.
+      store.restoreFromTray();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

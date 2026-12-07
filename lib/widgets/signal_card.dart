@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/formatters.dart';
+import '../core/strings.dart';
 import '../models/article.dart';
 import '../theme/tokens.dart';
 import '../theme/typography.dart';
@@ -136,7 +137,9 @@ class SignalCard extends StatelessWidget {
                           icon: isFavorite
                               ? Icons.bookmark
                               : Icons.bookmark_border,
-                          tooltip: isFavorite ? '取消收藏' : '收藏',
+                          tooltip: isFavorite
+                              ? AppStrings.ofContext(context).unfavorite
+                              : AppStrings.ofContext(context).favorite,
                           active: isFavorite,
                           onPressed: onFavorite,
                         ),
@@ -144,7 +147,9 @@ class SignalCard extends StatelessWidget {
                           icon: isReadLater
                               ? Icons.schedule
                               : Icons.schedule_outlined,
-                          tooltip: isReadLater ? '移出稍后读' : '稍后读',
+                          tooltip: isReadLater
+                              ? AppStrings.ofContext(context).removeReadLater
+                              : AppStrings.ofContext(context).readLater,
                           active: isReadLater,
                           onPressed: onReadLater,
                         ),

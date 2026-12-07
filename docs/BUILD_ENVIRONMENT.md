@@ -44,7 +44,7 @@
 | Windows Release 构建（官方 CMake 路径） | **成功**；`signalis.exe` 启动、响应正常，窗口标题 SIGNALIS，exe 图标为品牌 Logo |
 | Windows 发布包 | `build/dist/signalis-1.0.0-windows-x64.zip`（12.6 MB）与 `signalis-1.0.0.0-windows-x64.msix`（13.0 MB） |
 | 安全存储 | Windows DPAPI 经 dart:ffi 实测往返通过，磁盘无明文 |
-| 完整测试 | 110 项通过（含 DPAPI 往返、OPML、条件 GET、全文检索 AND 语义、AI 预算保护、密钥脱敏、键盘快捷键） |
+| 完整测试 | 146 项通过（含 DPAPI、OPML、条件 GET、AI 预算、脱敏、键盘、阅读时长、托盘通道、全库备份、同步失败重试） |
 | 增量抓取 | ETag/Last-Modified 持久化到源并在下次同步时生效，304 不重复合并 |
 | 设置持久化 | `signalis-settings.json`（Provider、目标语言、端点），防抖写入、重启恢复 |
 | 真实翻译验证 | MyMemory/Google 免费接口在共享出口 IP 被限流（429）；引擎降级并正确显示错误 |
@@ -78,6 +78,8 @@ uv run python tools/build_windows_cmake.py
 2. 用 Visual Studio 17 2022 生成器配置 `windows/` 官方 CMake 工程；
 3. CMake 构建 Release：Flutter 的 custom command 只运行 `flutter assemble`（Dart 资源打包），C++ 由 MSVC 编译；
 4. `cmake --install` 生成完整运行 bundle。
+
+Windows runner 增加了托盘控制器（`windows/runner/tray_controller.{h,cpp}`），因此 runner 编译时启用了 `/utf-8`（菜单为中文）；这是新增源码文件，不涉及读取受保护的既有文件。
 
 **没有解密、复制、改名或让 Dart 读取任何受保护的 C++ 文件，也没有修改安全客户端设置。** 这是 Flutter 官方 CMake 工程的直接构建路径，不依赖 `flutter build windows` 的 migration 步骤。
 

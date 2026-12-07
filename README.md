@@ -35,8 +35,14 @@ technology landscape into curated, evidence-aware intelligence.
 - **AI Engine** — article summaries (with evidence links back to the source), event clustering,
   7-day category trends, personalised recommendations, and a daily call cap with automatic
   fallback to the local extractive digest (extractive local fallback when no API key).
-- **Library** — favourites, read later, tags (AND filtering), topics, reading history;
-  JSON backup import/export.
+- **Library** — favourites, read later, tags (AND filtering), topics, reading history with
+  real time-tracking and per-article completion.
+- **Full backup / restore** — one JSON file covering articles, sources, briefings, follows,
+  AI summaries, library state, settings and sync-failure history (secrets excluded).
+- **Sync failures** — per-source failure history in Settings with individual retry and clear.
+- **System tray (Windows)** — tray icon and menu (open / briefing / sync / data dir / quit)
+  backed by a native method channel.
+- **Interface language** — 中文 / English switch in Settings, persisted; brand terms unchanged.
 - **Responsive shell** — desktop rail / mobile bar, keyboard shortcuts (Ctrl+1–6, Ctrl+K, Ctrl+R),
   semantic labels.
 
@@ -52,7 +58,12 @@ technology landscape into curated, evidence-aware intelligence.
 - **每日简报** — 规则与 AI 两种生成方式、Markdown 编辑、发布/归档、导出 Markdown/文本/HTML/JSON。
 - **AI 引擎** — 文章摘要（附可回溯证据）、事件聚合、7 日领域趋势、个性化推荐，
   含每日调用上限与超限自动降级为本地抽取式摘要（无密钥时同样本地回退）。
-- **资料库** — 收藏、稍后读、标签（AND 筛选）、专题、阅读记录；JSON 备份导入/导出。
+- **资料库** — 收藏、稍后读、标签（AND 筛选）、专题、阅读记录（含真实阅读时长与完成度）。
+- **全库备份 / 恢复** — 单个 JSON 覆盖文章、订阅源、简报、关注、AI 摘要、资料库、设置与失败历史
+  （密钥不含在内）。
+- **同步失败** — 设置页按源记录失败历史，可单独重试或清空。
+- **系统托盘（Windows）** — 托盘图标与菜单（打开 / 简报 / 同步 / 数据目录 / 退出），原生通道驱动。
+- **界面语言** — 设置页中文 / English 切换并持久化；品牌术语保持不变。
 - **响应式 Shell** — 桌面侧栏/移动底栏，键盘快捷键（Ctrl+1–6、Ctrl+K、Ctrl+R），语义标签。
 
 ---
@@ -61,14 +72,14 @@ technology landscape into curated, evidence-aware intelligence.
 
 | Platform | Status |
 |---|---|
-| Windows 10/11 x64 | ✅ Built, launched and packaged (ZIP + MSIX) |
+| Windows 10/11 x64 | ✅ Built, launched and packaged (ZIP + MSIX); system tray supported |
 | Android | ⏳ Toolchain ready; blocked by corporate document guard (DLP) on `javac` |
 | macOS | ⏳ Requires a macOS host + Xcode |
 | Linux | ⏳ Requires a Linux host or WSL |
 
 | 平台 | 状态 |
 |---|---|
-| Windows 10/11 x64 | ✅ 已构建、启动验证并打包（ZIP + MSIX） |
+| Windows 10/11 x64 | ✅ 已构建、启动验证并打包（ZIP + MSIX）；支持系统托盘 |
 | Android | ⏳ 工具链就绪；被公司文档防护（DLP）阻塞在 `javac` |
 | macOS | ⏳ 需要 macOS 主机 + Xcode |
 | Linux | ⏳ 需要 Linux 主机或 WSL |
@@ -157,6 +168,7 @@ docs/                  # product plan, dependencies, build notes / 计划、依�
 - Article data lives in local JSON snapshots; there is no backend or sync.
 - All secrets and user paths are redacted before being written to exports or error text.
 - Dark theme only; no monochrome logo variants (brand rules).
+- The tray is Windows-only; briefing Markdown and RSS rule keywords remain Chinese for now.
 
 **中文**
 
@@ -165,3 +177,4 @@ docs/                  # product plan, dependencies, build notes / 计划、依�
 - 文章数据保存在本地 JSON 快照，无后端与同步。
 - 导出与错误文本会统一脱敏 API Key 与用户目录路径。
 - 仅深色主题；无单色 Logo 变体（品牌规范限制）。
+- 托盘仅 Windows 提供；简报 Markdown 与 RSS 分类关键词目前仍为中文。

@@ -243,3 +243,17 @@ test/
 | Phase 1/8 · 键盘与无障碍 | Ctrl+1–6 / Ctrl+K / Ctrl+R；导航、进度、卡片语义标签 | `test/widget_test.dart` |
 
 合计测试数：110 项（另有 4 项真实网络测试默认跳过，设 `SIGNALIS_LIVE_TEST=1` 运行）。
+
+## 补充迭代记录（第三轮：B1–B5）
+
+在计划交付后补充的真实缺口：
+
+| 项 | 内容 | 验证 |
+|---|---|---|
+| B1 国际化 | `AppStrings` + `AppLanguageScope`，设置页中英切换并持久化；模型提供双语标签 | `test/core/strings_test.dart` |
+| B2 阅读时长 | `ReadingTracker` 按可见时长累计、后台暂停；历史页显示单篇/今日/累计 | `test/features/reading_tracker_test.dart` |
+| B3 系统托盘 | 原生 `tray_controller.cpp`（shell32 + WM_APP 回调）+ `signalis/tray` 通道；Dart 侧降级为 no-op | `test/services/tray_service_test.dart` |
+| B4 全库备份 | `BackupService` 汇总 9 个数据文件为单个 JSON，导入前校验格式 | `test/data/backup_service_test.dart` |
+| B5 同步失败 | `SyncFailureLog` 按源去重、上限 20 条；支持单源重试与清空，历史落盘 | `test/services/sync_failure_test.dart` |
+
+累计测试：146 项（另有 4 项真实网络测试默认跳过）。

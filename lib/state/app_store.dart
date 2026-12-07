@@ -6,11 +6,13 @@ import 'package:flutter/foundation.dart';
 
 import '../core/app_paths.dart';
 import '../core/clock.dart';
+import '../core/sensitive.dart';
 import '../core/stable_hash.dart';
 import '../core/strings.dart';
 import '../data/local/json_file_store.dart';
 import '../data/local/local_snapshot_store.dart';
 import '../data/local/ai_summary_store.dart';
+import '../data/local/backup_service.dart';
 import '../data/local/github_follow_store.dart';
 import '../data/local/local_source_store.dart';
 import '../data/repositories/signalis_repository.dart';
@@ -28,6 +30,8 @@ import '../services/github/star_snapshots.dart';
 import '../services/rss/full_text_index.dart';
 import '../services/rss/opml_service.dart';
 import '../services/rss/rss_engine.dart';
+import '../services/rss/sync_failure_log.dart';
+import '../services/tray/tray_service.dart';
 import '../services/security/secure_key_store.dart';
 import '../services/translate/translation_engine.dart';
 import '../services/translate/translation_providers.dart';
@@ -130,6 +134,12 @@ class AppStore extends ChangeNotifier {
   DateTime? _lastScanAt;
   DateTime? _lastCacheSaveAt;
   String? _lastSyncError;
+  final SyncFailureLog _syncFailures = SyncFailureLog();
+  String? _retryingSourceId;
+  final TrayService tray = TrayService();
+  bool _trayHiddenToTray = false;
+
+  bool get trayHiddenToTray => _trayHiddenToTray;
   bool _disposed = false;
 
   AppSection get section => _section;
@@ -140,6 +150,10 @@ class AppStore extends ChangeNotifier {
   DateTime? get lastScanAt => _lastScanAt;
   DateTime? get lastCacheSaveAt => _lastCacheSaveAt;
   String? get lastSyncError => _lastSyncError;
+
+  List<SyncFailure> get syncFailures => _syncFailures.entries;
+
+  String? get retryingSourceId => _retryingSourceId;
   Briefing? get briefing => _briefing;
   bool get usingLiveData => _articles.any((Article article) => !article.isDemo);
 
@@ -843,6 +857,7 @@ class AppStore extends ChangeNotifier {
                 article.isDemo && article.sourceId == source.id,
           );
         }
+        _syncFailures.clear(source.id);
         _updateSource(
           source.copyWith(
             health: SourceHealth.online,
@@ -873,6 +888,12 @@ class AppStore extends ChangeNotifier {
           ),
         );
         _lastSyncError = '${source.name}: ${result.error}';
+        _syncFailures.record(
+          source.id,
+          source.name,
+          Sensitive.safe(result.error ?? ''),
+          AppClock.now(),
+        );
       }
       notifyListeners();
     }
@@ -896,6 +917,92 @@ class AppStore extends ChangeNotifier {
         _lastSyncError = 'cache save failed: $error';
         notifyListeners();
       }
+    }
+    await _saveSyncFailures();
+  }
+
+  /// Re-syncs one source (used by the failures panel).
+  Future<bool> retrySource(String sourceId) async {
+    final FeedSource? source = sourceById(sourceId);
+    if (source == null || _scanning) {
+      return false;
+    }
+    _retryingSourceId = sourceId;
+    _syncFailures.noteRetry(sourceId, AppClock.now());
+    notifyListeners();
+    final FeedSyncResult result = await _rss.sync(
+      source: source,
+      existing: _articles,
+    );
+    _retryingSourceId = null;
+    if (result.succeeded) {
+      if (result.articles.isNotEmpty) {
+        _articles.addAll(result.articles);
+        _index.addAll(result.articles);
+        _repository.addArticles(result.articles);
+        _articles.sort(
+          (Article a, Article b) => b.publishedAt.compareTo(a.publishedAt),
+        );
+      }
+      _syncFailures.clear(sourceId);
+      _updateSource(
+        source.copyWith(
+          health: SourceHealth.online,
+          lastFetchedAt: AppClock.now(),
+          articlesToday: result.articles.length,
+          error: null,
+          etag: result.etag,
+          lastModified: result.lastModified,
+        ),
+      );
+      if (_syncFailures.isEmpty) {
+        _lastSyncError = null;
+      }
+      notifyListeners();
+      await _saveFeedSources();
+      return true;
+    }
+    _syncFailures.record(
+      sourceId,
+      source.name,
+      Sensitive.safe(result.error ?? ''),
+      AppClock.now(),
+    );
+    notifyListeners();
+    return false;
+  }
+
+  void clearSyncFailures() {
+    _syncFailures.clearAll();
+    _lastSyncError = null;
+    notifyListeners();
+  }
+
+  Future<void> loadSyncFailures() async {
+    if (!AppPaths.isDurable) {
+      return;
+    }
+    try {
+      final Map<String, dynamic> data =
+          await defaultJsonStore('signalis-sync-failures.json').read();
+      if (data.isNotEmpty) {
+        _syncFailures.loadJson(data);
+        notifyListeners();
+      }
+    } catch (_) {
+      // Optional history.
+    }
+  }
+
+  Future<void> _saveSyncFailures() async {
+    if (!AppPaths.isDurable) {
+      return;
+    }
+    try {
+      await defaultJsonStore('signalis-sync-failures.json')
+          .write(_syncFailures.toJson());
+    } catch (_) {
+      // Best-effort.
     }
   }
 
@@ -969,6 +1076,89 @@ class AppStore extends ChangeNotifier {
 
   void clearTagFilters() {
     _activeTags.clear();
+    notifyListeners();
+  }
+
+  /// Mirrors the window's normalised state on Windows so the runner can keep
+  /// the taskbar entry when appropriate.
+  Future<void> setWindowMinimised(bool minimised) async {
+    if (minimised && tray.isAvailable) {
+      await hideToTray();
+    }
+  }
+
+  // ---------------------------------------------------------------- tray
+
+  /// Routes native tray clicks to the right app action.
+  void handleTrayEvent(TrayEvent event) {
+    switch (event) {
+      case TrayEvent.show:
+        _trayHiddenToTray = false;
+        notifyListeners();
+      case TrayEvent.briefing:
+        _trayHiddenToTray = false;
+        selectSection(AppSection.briefing);
+      case TrayEvent.sync:
+        syncSources();
+      case TrayEvent.dataDir:
+        _trayHiddenToTray = false;
+        selectSection(AppSection.settings);
+      case TrayEvent.quit:
+        tray.quit();
+    }
+  }
+
+  /// Called when the window is minimised; hides it to the tray instead of the
+  /// taskbar.
+  Future<void> hideToTray() async {
+    _trayHiddenToTray = true;
+    notifyListeners();
+    await tray.hide();
+  }
+
+  Future<void> restoreFromTray() async {
+    _trayHiddenToTray = false;
+    notifyListeners();
+    await tray.show();
+  }
+
+  /// Keeps the tray tooltip in sync with a short app summary.
+  Future<void> updateTrayTooltip(String text) => tray.setTooltip(text);
+
+  // ------------------------------------------------------------- backup
+
+  BackupService get _backup => BackupService();
+
+  /// Writes a full-app backup (all persisted stores, no secrets).
+  Future<String> exportFullBackup() async {
+    // Flush in-memory state first so the file on disk is current.
+    await flushAll();
+    await _saveFeedSources();
+    await _saveSyncFailures();
+    return _backup.exportToFile();
+  }
+
+  /// Restores from a backup file's contents; returns restored file count or
+  /// null when the payload is invalid.
+  Future<int?> importFullBackup(String text) async {
+    final List<BackupEntry>? entries = _backup.parse(text);
+    if (entries == null) {
+      return null;
+    }
+    final int restored = await _backup.restore(entries);
+    await refreshFromDisk();
+    return restored;
+  }
+
+  /// Re-reads every persisted store after a restore.
+  Future<void> refreshFromDisk() async {
+    await loadSettings();
+    await loadBriefings();
+    await loadFollows();
+    await loadAiSummaries();
+    await loadLibraryState();
+    await loadSyncFailures();
+    await loadTranslationCache();
     notifyListeners();
   }
 

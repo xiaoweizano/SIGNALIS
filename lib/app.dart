@@ -29,8 +29,11 @@ class _SignalisAppState extends State<SignalisApp> {
     _store.loadSettings();
     _store.loadBriefings();
     _store.loadFollows();
+    _store.loadSyncFailures();
     _store.loadAiSummaries();
     JsonFileStore.cleanupOrphanTempFiles(AppPaths.dataDirectory);
+    _store.tray.onEvent = _store.handleTrayEvent;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _store.tray.attach());
   }
 
   @override

@@ -126,7 +126,7 @@ class AppStrings {
   String get bilingual => _('双语阅读', 'Bilingual');
   String get retranslate => _('重新翻译', 'Translate again');
   String get translating => _('翻译中…', 'Translating…');
-  String get retry => _('重试', 'Retry');
+
   String get addTag => _('添加标签后回车', 'Add a tag and press Enter');
   String get addToTopic => _('加入专题', 'Add to topic');
   String get related => _('相关信号', 'Related signals');
@@ -176,7 +176,16 @@ class AppStrings {
   String get tabTopics => _('专题', 'Topics');
   String get tabHistory => _('历史', 'History');
   String get exportBackup => _('导出备份', 'Export backup');
+  String get fullBackup =>
+      _('全库备份（含文章/简报/设置）', 'Full backup (articles, briefings, settings)');
+  String get restoreBackup => _('恢复全库备份', 'Restore full backup');
+  String get backupDone => _('备份已导出', 'Backup exported');
+  String get restoreDone => _('备份已恢复', 'Backup restored');
+  String get invalidBackup =>
+      _('不是有效的 SIGNALIS 备份', 'Not a valid SIGNALIS backup');
   String get importBackup => _('导入备份', 'Import backup');
+  String get fileNotFound => _('文件不存在', 'File not found');
+  String get openFile => _('读取', 'Open');
   String get noFavorites => _('还没有收藏', 'No saved signals');
   String get noFavoritesHint => _('在信号卡片或阅读页点击书签，收藏会出现在这里。',
       'Tap the bookmark icon on a card or in the reader.');
@@ -215,6 +224,15 @@ class AppStrings {
   String get importOpml => _('导入 OPML', 'Import OPML');
   String get exportOpml => _('导出 OPML', 'Export OPML');
   String get deleteSource => _('删除订阅源', 'Delete source');
+  String get syncFailures => _('同步失败', 'Sync failures');
+  String get syncFailuresHint => _(
+        '最近失败的订阅源；可单独重试',
+        'Recently failed sources; retry individually',
+      );
+  String get retry => _('重试', 'Retry');
+  String get retrying => _('重试中', 'Retrying');
+  String get clearAll => _('清空', 'Clear all');
+  String get noSyncFailures => _('没有同步失败记录', 'No sync failures recorded');
   String get translationAi => _('翻译与 AI', 'Translation & AI');
   String get translationHint => _(
       '翻译 Provider、目标语言与密钥', 'Translation provider, target language and keys');
@@ -254,4 +272,56 @@ class AppStrings {
       _('个人技术情报中心', 'Personal Technology Intelligence Center');
   String get copyright => _('© SIGNALIS. 品牌色彩与排版用于界面与支撑表面。',
       '© SIGNALIS. Brand colours and type serve the interface only.');
+
+  // Secondary copy (Today, Briefing, cards)
+  String get eventsHint =>
+      _('相似信号归并为事件', 'Similar signals grouped into events');
+  String get eventsEmpty => _('暂无可以聚合的事件。', 'Nothing to cluster yet.');
+  String get recHint => _('基于阅读与收藏偏好', 'Based on reading and saves');
+  String get recEmpty => _('读几条信号后，这里会出现个性化推荐。',
+      'Read a few signals and recommendations appear here.');
+  String get trendHint => _('近 7 天 vs 前 7 天', 'Last 7 days vs previous 7');
+  String get trendEmpty => _('暂无趋势数据。', 'No trend data yet.');
+  String get sourceHealthHint =>
+      _('抓取状态与今日产出', "Fetch status and today's output");
+  String get topSignalsHint => _('按证据置信度排序', 'Sorted by evidence confidence');
+  String get noSignals => _('暂无信号', 'No signals yet');
+  String get noSignalsHint => _(
+      '接入订阅源后，今日信号会出现在这里。', 'Signals appear here once sources are connected.');
+  String get watchlistHint =>
+      _('收藏与稍后读的实时聚合', 'Live view of saves and read later');
+  String get radarNote =>
+      _('雷达为支撑图形，不包含 Logo', 'Radar is decoration; the logo is untouched');
+  String get healthy => _('正常', 'OK');
+  String get needsCheck => _('需检查', 'Needs check');
+  String matchPercent(int n) => _('匹配 $n%', '$n% match');
+  String itemsToday(int n) => _('$n 条', '$n items');
+  String get briefingEmptyHint => _(
+        '选择“规则生成”从今日高置信信号生成日报，或使用 AI 生成综述。'
+            '未配置 AI 密钥时会使用本地抽取式摘要。',
+        "Generate a rule-based briefing from today's top signals, or use AI. "
+            'Without an AI key a local extractive digest is used.',
+      );
+  String metaLine(int articles, String created) => _(
+        '$articles 条信号 · 创建于 $created',
+        '$articles signals · created $created',
+      );
+  String get markdownEditor => _('Markdown 编辑', 'Markdown editor');
+  String get close => _('关闭', 'Close');
+  String exportFormat(String format) =>
+      _('导出 ${format.toUpperCase()}', 'Export ${format.toUpperCase()}');
+  String get searchTitles => _('搜索标题…', 'Search titles…');
+  String get addSignalToBriefing => _('追加信号到简报', 'Add signal to briefing');
+  String get editSaved => _('已保存编辑。', 'Changes saved.');
+  String get publishedMsg => _('已发布。', 'Published.');
+  String get archivedMsg => _('已归档。', 'Archived.');
+  String exportedTo(String path) => _('已导出：$path', 'Exported: $path');
+  String get generatedRuleMsg =>
+      _('已生成规则日报。', 'Rule-based briefing generated.');
+  String get generatedAiMsg => _('已生成 AI 日报。', 'AI briefing generated.');
+  String get generatedMsg => _('已生成日报。', 'Briefing generated.');
+  String get aiFailed => _('AI 生成失败', 'AI generation failed');
+  String appendedMsg(String title) => _('已追加：$title', 'Added: $title');
+  String get noArchiveItem => _('暂无归档。', 'Nothing archived.');
+  String get readingHistoryHint => _('最近打开优先', 'Most recent first');
 }
