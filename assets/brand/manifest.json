@@ -1,0 +1,700 @@
+{
+  "brand": "SIGNALIS",
+  "tagline": "SEE WHAT COMES NEXT.",
+  "principles": [
+    "DISCOVER",
+    "ANALYZE",
+    "ANTICIPATE"
+  ],
+  "canvas": "#050A14",
+  "rules": {
+    "artwork": "Exact pixel crop of the largest logo instance on the supplied brand board. No redraw, recolor, simplification, tracing, vectorization, or clipping.",
+    "scaling": "Proportional contain scaling only; aspect ratio preserved.",
+    "clear_space": "Icon content occupies at most 80% of the canvas side (>=12% clear space relative to the displayed width).",
+    "background": "Solid #050A14 where a square/opaque canvas is required; Android adaptive foreground is transparent and the background layer is #050A14.",
+    "margin_fade": "Outer 16px of the restored crop fades into the canvas; logo pixels inside that margin are background-level only.",
+    "logo_variants": "No monochrome, simplified, or alternate logo variants are produced."
+  },
+  "integration": {
+    "flutter_project_detected": true,
+    "app_source": [
+      "pubspec.yaml",
+      "lib/main.dart",
+      "test/widget_test.dart",
+      "analysis_options.yaml"
+    ],
+    "platform_icon_targets": [
+      "windows/runner/resources/app_icon.ico",
+      "macos/Runner/Assets.xcassets/AppIcon.appiconset",
+      "android/app/src/main/res",
+      "linux/packaging"
+    ],
+    "platform_runners_generated": true,
+    "build_status": {
+      "flutter_doctor": "no issues",
+      "flutter_analyze": "passed",
+      "flutter_test": "passed",
+      "windows": "built: official CMake path (tools/build_windows_cmake.py) produced build/windows/x64/runner/Release/signalis.exe; launch verified, window title SIGNALIS. Standard flutter build windows still blocked by the migration reading C++ sources encrypted by the document guard.",
+      "android": "blocked: Gradle 9.5/AGP/Kotlin dependencies require network; proxy upstream returned 502/TLS errors",
+      "macos": "not buildable on a Windows host",
+      "linux": "not buildable on a Windows host (WSL not installed)"
+    },
+    "note": "App source and platform runners live in this repository. Windows/Android builds were attempted but blocked by environment security/network controls; no failure is reported as success. See docs/BUILD_ENVIRONMENT.md."
+  },
+  "assets": [
+    {
+      "file": "assets/brand/icons/android/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "platform": "Android",
+      "usage": "Adaptive icon declaration",
+      "sha256": "17de17d5ab2bbc338e0d2f1c7e6a9d16a49f222ee6206d11ba4467cdaf19bbd4"
+    },
+    {
+      "file": "assets/brand/icons/android/res/mipmap-anydpi-v26/ic_launcher_round.xml",
+      "platform": "Android",
+      "usage": "Adaptive icon declaration",
+      "sha256": "17de17d5ab2bbc338e0d2f1c7e6a9d16a49f222ee6206d11ba4467cdaf19bbd4"
+    },
+    {
+      "file": "assets/brand/icons/android/res/mipmap-hdpi/ic_launcher.png",
+      "platform": "Android",
+      "usage": "Legacy launcher icon 72 px (hdpi)",
+      "sha256": "8f42a327c779d35e1fdc2798d8d53474273bb3c1366ae77144fae15a18b88650",
+      "width": 72,
+      "height": 72,
+      "mode": "RGBA",
+      "note": "Rounded-square canvas; full logo contained"
+    },
+    {
+      "file": "assets/brand/icons/android/res/mipmap-hdpi/ic_launcher_foreground.png",
+      "platform": "Android",
+      "usage": "Adaptive foreground 162 px (hdpi)",
+      "sha256": "24d3e5d5a954af0f8fa3f987bde9e55ba3ca0b7cdfb3cc22ab779afa8dc3d021",
+      "width": 162,
+      "height": 162,
+      "mode": "RGBA",
+      "note": "Transparent background; logo inside 66dp safe zone"
+    },
+    {
+      "file": "assets/brand/icons/android/res/mipmap-hdpi/ic_launcher_round.png",
+      "platform": "Android",
+      "usage": "Legacy round launcher icon 72 px (hdpi)",
+      "sha256": "598e6fec55f21edca8ccc629abfe2e503cc9469ffb81566735aa3559b9af221b",
+      "width": 72,
+      "height": 72,
+      "mode": "RGBA",
+      "note": "Circular canvas; full logo contained"
+    },
+    {
+      "file": "assets/brand/icons/android/res/mipmap-mdpi/ic_launcher.png",
+      "platform": "Android",
+      "usage": "Legacy launcher icon 48 px (mdpi)",
+      "sha256": "ed80db6be89ef6be32bb4db3980a307fd016c1c91cfae0b7018c7abd5624918e",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA",
+      "note": "Rounded-square canvas; full logo contained"
+    },
+    {
+      "file": "assets/brand/icons/android/res/mipmap-mdpi/ic_launcher_foreground.png",
+      "platform": "Android",
+      "usage": "Adaptive foreground 108 px (mdpi)",
+      "sha256": "b1a39143b2a25fe8d771a6479adbef329a7cd8e233fc8dd7afe909421c2ef7cb",
+      "width": 108,
+      "height": 108,
+      "mode": "RGBA",
+      "note": "Transparent background; logo inside 66dp safe zone"
+    },
+    {
+      "file": "assets/brand/icons/android/res/mipmap-mdpi/ic_launcher_round.png",
+      "platform": "Android",
+      "usage": "Legacy round launcher icon 48 px (mdpi)",
+      "sha256": "4c5210b76b357623a4786c82f1bc9e2480ac9438eb71d09a999706aba08a91fe",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA",
+      "note": "Circular canvas; full logo contained"
+    },
+    {
+      "file": "assets/brand/icons/android/res/mipmap-xhdpi/ic_launcher.png",
+      "platform": "Android",
+      "usage": "Legacy launcher icon 96 px (xhdpi)",
+      "sha256": "d3dd275254cb19dc52d3017ced2956ba123be4a9cccf713a19671c8aae9586a6",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "note": "Rounded-square canvas; full logo contained"
+    },
+    {
+      "file": "assets/brand/icons/android/res/mipmap-xhdpi/ic_launcher_foreground.png",
+      "platform": "Android",
+      "usage": "Adaptive foreground 216 px (xhdpi)",
+      "sha256": "edd0913b48133f5664708dc676303d7c4dd7bac03afe6031d07056a04f17cb0c",
+      "width": 216,
+      "height": 216,
+      "mode": "RGBA",
+      "note": "Transparent background; logo inside 66dp safe zone"
+    },
+    {
+      "file": "assets/brand/icons/android/res/mipmap-xhdpi/ic_launcher_round.png",
+      "platform": "Android",
+      "usage": "Legacy round launcher icon 96 px (xhdpi)",
+      "sha256": "4cd719ec3ee425ba57de1c614cbe858098b78b00dc169fe1f50aa233dd4755c4",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "note": "Circular canvas; full logo contained"
+    },
+    {
+      "file": "assets/brand/icons/android/res/mipmap-xxhdpi/ic_launcher.png",
+      "platform": "Android",
+      "usage": "Legacy launcher icon 144 px (xxhdpi)",
+      "sha256": "e477251165c9259fdcc798e899808885426284a71359b95ba8885b588d36ff28",
+      "width": 144,
+      "height": 144,
+      "mode": "RGBA",
+      "note": "Rounded-square canvas; full logo contained"
+    },
+    {
+      "file": "assets/brand/icons/android/res/mipmap-xxhdpi/ic_launcher_foreground.png",
+      "platform": "Android",
+      "usage": "Adaptive foreground 324 px (xxhdpi)",
+      "sha256": "a18cfa64808d999e48ee5959f3b92121bebfae87da173dc95c6955cdc40d4250",
+      "width": 324,
+      "height": 324,
+      "mode": "RGBA",
+      "note": "Transparent background; logo inside 66dp safe zone"
+    },
+    {
+      "file": "assets/brand/icons/android/res/mipmap-xxhdpi/ic_launcher_round.png",
+      "platform": "Android",
+      "usage": "Legacy round launcher icon 144 px (xxhdpi)",
+      "sha256": "e04147bdac6936cba4692a520115f963addb1b655b58f3fae0465694da2d8243",
+      "width": 144,
+      "height": 144,
+      "mode": "RGBA",
+      "note": "Circular canvas; full logo contained"
+    },
+    {
+      "file": "assets/brand/icons/android/res/mipmap-xxxhdpi/ic_launcher.png",
+      "platform": "Android",
+      "usage": "Legacy launcher icon 192 px (xxxhdpi)",
+      "sha256": "1da8be38c7861c2de162fbfc24385b052e14726c96730657ea480e8134bfdbe8",
+      "width": 192,
+      "height": 192,
+      "mode": "RGBA",
+      "note": "Rounded-square canvas; full logo contained"
+    },
+    {
+      "file": "assets/brand/icons/android/res/mipmap-xxxhdpi/ic_launcher_foreground.png",
+      "platform": "Android",
+      "usage": "Adaptive foreground 432 px (xxxhdpi)",
+      "sha256": "311f97c7205107662dc8c2784c9072b8ba08bb78397c60caff9c017fb8dab52d",
+      "width": 432,
+      "height": 432,
+      "mode": "RGBA",
+      "note": "Transparent background; logo inside 66dp safe zone"
+    },
+    {
+      "file": "assets/brand/icons/android/res/mipmap-xxxhdpi/ic_launcher_round.png",
+      "platform": "Android",
+      "usage": "Legacy round launcher icon 192 px (xxxhdpi)",
+      "sha256": "248622598a3a8d75530716b3cfed01a0e8a616580f65a6f5113a5bd9a4086047",
+      "width": 192,
+      "height": 192,
+      "mode": "RGBA",
+      "note": "Circular canvas; full logo contained"
+    },
+    {
+      "file": "assets/brand/icons/android/res/values/ic_launcher_background.xml",
+      "platform": "Android",
+      "usage": "Adaptive icon background color (#050A14)",
+      "sha256": "cc0467e1eda8f1c153534fc7ec9f55c79becbc8a3caa01a7c08162becf51c804"
+    },
+    {
+      "file": "assets/brand/icons/android/signalis-play-store-512.png",
+      "platform": "Android",
+      "usage": "Play Store icon 512x512",
+      "sha256": "c6f5966af9eb41e090f0172de2b363ab0d2015682bfd6241d3265a779e2b0d6e",
+      "width": 512,
+      "height": 512,
+      "mode": "RGB",
+      "note": "Opaque #050A14; Google Play applies its own mask"
+    },
+    {
+      "file": "assets/brand/icons/linux/signalis-1024.png",
+      "platform": "Linux",
+      "usage": "Application icon alias 1024 px",
+      "sha256": "0be40aff8a93e9027f65e289bcb4473aadac773ca6d0403fef3bf0cf03696017",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "note": "Upscaled from the 326x258 restored master"
+    },
+    {
+      "file": "assets/brand/icons/linux/signalis-256.png",
+      "platform": "Linux",
+      "usage": "Application icon alias 256 px",
+      "sha256": "61a892ec76d35d39ee7ce184d1bfa27ba332b3c9942373582ad3ba7224fbd3b4",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA"
+    },
+    {
+      "file": "assets/brand/icons/linux/signalis-512.png",
+      "platform": "Linux",
+      "usage": "Application icon alias 512 px",
+      "sha256": "6b8dc12501cc9cccaec62a5f0b6cb677c9a585bc40d7c0d1e03dd7fcea4e442a",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "note": "Upscaled from the 326x258 restored master"
+    },
+    {
+      "file": "assets/brand/icons/linux/signalis-icon-1024.png",
+      "platform": "Linux",
+      "usage": "Application icon 1024 px",
+      "sha256": "0be40aff8a93e9027f65e289bcb4473aadac773ca6d0403fef3bf0cf03696017",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "note": "Upscaled from the 326x258 restored master"
+    },
+    {
+      "file": "assets/brand/icons/linux/signalis-icon-128.png",
+      "platform": "Linux",
+      "usage": "Application icon 128 px",
+      "sha256": "cc407c2efce87067041583e86dff99d4d4c7438515853689a9c28c10ea796d49",
+      "width": 128,
+      "height": 128,
+      "mode": "RGBA"
+    },
+    {
+      "file": "assets/brand/icons/linux/signalis-icon-150.png",
+      "platform": "Linux",
+      "usage": "Application icon 150 px",
+      "sha256": "b02a86b9cec2874a36d6eacb4119d41ed2dc0e5d4b8f66fe2123a72f571effb5",
+      "width": 150,
+      "height": 150,
+      "mode": "RGBA"
+    },
+    {
+      "file": "assets/brand/icons/linux/signalis-icon-16.png",
+      "platform": "Linux",
+      "usage": "Application icon 16 px",
+      "sha256": "eaf0c0262fc81dfc25fd809fe4f6e5436f580a5486a78f94f1a135ed64719ed3",
+      "width": 16,
+      "height": 16,
+      "mode": "RGBA"
+    },
+    {
+      "file": "assets/brand/icons/linux/signalis-icon-24.png",
+      "platform": "Linux",
+      "usage": "Application icon 24 px",
+      "sha256": "44baaef654c3e4bcac75a8d624548c98e5a1536e0115a19ac5923fb7c7574dbf",
+      "width": 24,
+      "height": 24,
+      "mode": "RGBA"
+    },
+    {
+      "file": "assets/brand/icons/linux/signalis-icon-256.png",
+      "platform": "Linux",
+      "usage": "Application icon 256 px",
+      "sha256": "61a892ec76d35d39ee7ce184d1bfa27ba332b3c9942373582ad3ba7224fbd3b4",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA"
+    },
+    {
+      "file": "assets/brand/icons/linux/signalis-icon-32.png",
+      "platform": "Linux",
+      "usage": "Application icon 32 px",
+      "sha256": "379e5152ee49383d75930a236504c285081b92d2c9b3fd8121cbdc32e1525e62",
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA"
+    },
+    {
+      "file": "assets/brand/icons/linux/signalis-icon-48.png",
+      "platform": "Linux",
+      "usage": "Application icon 48 px",
+      "sha256": "10b6e4b777cd04ebd761c8f7ec954a3653eb4e2c475fd5b1617c4bd121dca973",
+      "width": 48,
+      "height": 48,
+      "mode": "RGBA"
+    },
+    {
+      "file": "assets/brand/icons/linux/signalis-icon-50.png",
+      "platform": "Linux",
+      "usage": "Application icon 50 px",
+      "sha256": "e10d3ca873741c4c4572a727add8df2831a57b992451fd6eab926ad8866cc135",
+      "width": 50,
+      "height": 50,
+      "mode": "RGBA"
+    },
+    {
+      "file": "assets/brand/icons/linux/signalis-icon-512.png",
+      "platform": "Linux",
+      "usage": "Application icon 512 px",
+      "sha256": "6b8dc12501cc9cccaec62a5f0b6cb677c9a585bc40d7c0d1e03dd7fcea4e442a",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "note": "Upscaled from the 326x258 restored master"
+    },
+    {
+      "file": "assets/brand/icons/linux/signalis-icon-64.png",
+      "platform": "Linux",
+      "usage": "Application icon 64 px",
+      "sha256": "a1c54d22134cc215e20dee396c3684814b32f4b27b9eaf477d3e9ddfc481b24a",
+      "width": 64,
+      "height": 64,
+      "mode": "RGBA"
+    },
+    {
+      "file": "assets/brand/icons/macos/signalis.icns",
+      "platform": "macOS",
+      "usage": "Application icon",
+      "sha256": "a707bf747baa5f805a9513e392ebc8f370fb4057286b384846a534f54ba10e3c",
+      "types": [
+        "icp4",
+        "ic11",
+        "icp5",
+        "ic12",
+        "icp6",
+        "ic07",
+        "ic13",
+        "ic08",
+        "ic14",
+        "ic09",
+        "ic10"
+      ],
+      "note": "ICNS with 16-1024 px PNG chunks"
+    },
+    {
+      "file": "assets/brand/icons/macos/signalis.iconset/icon_128x128.png",
+      "platform": "macOS",
+      "usage": "Iconset source icon_128x128.png",
+      "sha256": "cc407c2efce87067041583e86dff99d4d4c7438515853689a9c28c10ea796d49",
+      "width": 128,
+      "height": 128,
+      "mode": "RGBA",
+      "note": "Xcode AppIcon image; same master artwork"
+    },
+    {
+      "file": "assets/brand/icons/macos/signalis.iconset/icon_128x128@2x.png",
+      "platform": "macOS",
+      "usage": "Iconset source icon_128x128@2x.png",
+      "sha256": "61a892ec76d35d39ee7ce184d1bfa27ba332b3c9942373582ad3ba7224fbd3b4",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "note": "Xcode AppIcon image; same master artwork"
+    },
+    {
+      "file": "assets/brand/icons/macos/signalis.iconset/icon_16x16.png",
+      "platform": "macOS",
+      "usage": "Iconset source icon_16x16.png",
+      "sha256": "eaf0c0262fc81dfc25fd809fe4f6e5436f580a5486a78f94f1a135ed64719ed3",
+      "width": 16,
+      "height": 16,
+      "mode": "RGBA",
+      "note": "Xcode AppIcon image; same master artwork"
+    },
+    {
+      "file": "assets/brand/icons/macos/signalis.iconset/icon_16x16@2x.png",
+      "platform": "macOS",
+      "usage": "Iconset source icon_16x16@2x.png",
+      "sha256": "379e5152ee49383d75930a236504c285081b92d2c9b3fd8121cbdc32e1525e62",
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "note": "Xcode AppIcon image; same master artwork"
+    },
+    {
+      "file": "assets/brand/icons/macos/signalis.iconset/icon_256x256.png",
+      "platform": "macOS",
+      "usage": "Iconset source icon_256x256.png",
+      "sha256": "61a892ec76d35d39ee7ce184d1bfa27ba332b3c9942373582ad3ba7224fbd3b4",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "note": "Xcode AppIcon image; same master artwork"
+    },
+    {
+      "file": "assets/brand/icons/macos/signalis.iconset/icon_256x256@2x.png",
+      "platform": "macOS",
+      "usage": "Iconset source icon_256x256@2x.png",
+      "sha256": "6b8dc12501cc9cccaec62a5f0b6cb677c9a585bc40d7c0d1e03dd7fcea4e442a",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "note": "Xcode AppIcon image; same master artwork"
+    },
+    {
+      "file": "assets/brand/icons/macos/signalis.iconset/icon_32x32.png",
+      "platform": "macOS",
+      "usage": "Iconset source icon_32x32.png",
+      "sha256": "379e5152ee49383d75930a236504c285081b92d2c9b3fd8121cbdc32e1525e62",
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "note": "Xcode AppIcon image; same master artwork"
+    },
+    {
+      "file": "assets/brand/icons/macos/signalis.iconset/icon_32x32@2x.png",
+      "platform": "macOS",
+      "usage": "Iconset source icon_32x32@2x.png",
+      "sha256": "a1c54d22134cc215e20dee396c3684814b32f4b27b9eaf477d3e9ddfc481b24a",
+      "width": 64,
+      "height": 64,
+      "mode": "RGBA",
+      "note": "Xcode AppIcon image; same master artwork"
+    },
+    {
+      "file": "assets/brand/icons/macos/signalis.iconset/icon_512x512.png",
+      "platform": "macOS",
+      "usage": "Iconset source icon_512x512.png",
+      "sha256": "6b8dc12501cc9cccaec62a5f0b6cb677c9a585bc40d7c0d1e03dd7fcea4e442a",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "note": "Xcode AppIcon image; same master artwork"
+    },
+    {
+      "file": "assets/brand/icons/macos/signalis.iconset/icon_512x512@2x.png",
+      "platform": "macOS",
+      "usage": "Iconset source icon_512x512@2x.png",
+      "sha256": "0be40aff8a93e9027f65e289bcb4473aadac773ca6d0403fef3bf0cf03696017",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "note": "Xcode AppIcon image; same master artwork"
+    },
+    {
+      "file": "assets/brand/icons/windows/signalis.ico",
+      "platform": "Windows",
+      "usage": "Multi-resolution application icon",
+      "sha256": "cc266689c35fdc0ac73d3105af7d758e1298970b3438d8e4744a8c7a2781928b",
+      "sizes": [
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "note": "16-256 px, 32-bit BMP payloads"
+    },
+    {
+      "file": "assets/brand/integration/linux/signalis.desktop",
+      "platform": "Linux",
+      "usage": "Desktop entry template",
+      "sha256": "5c850053160fcdca0a7d96652c11a22ea2bd80a9ab1383080b10acb0edf92663",
+      "note": "Exec/StartupWMClass are placeholders; adjust to the app binary name"
+    },
+    {
+      "file": "assets/brand/integration/macos/AppIcon.appiconset/Contents.json",
+      "platform": "macOS",
+      "usage": "Flutter AppIcon Contents.json",
+      "sha256": "d6c0875c1b8aa878b866f6dfc632d049dc993ab4fbff627df4d3d69be74102da",
+      "note": "Matches the Flutter macOS template keys"
+    },
+    {
+      "file": "assets/brand/integration/macos/AppIcon.appiconset/app_icon_1024.png",
+      "platform": "macOS",
+      "usage": "Flutter AppIcon asset app_icon_1024.png",
+      "sha256": "0be40aff8a93e9027f65e289bcb4473aadac773ca6d0403fef3bf0cf03696017",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "note": "Drop-in replacement for macos/Runner/Assets.xcassets/AppIcon.appiconset"
+    },
+    {
+      "file": "assets/brand/integration/macos/AppIcon.appiconset/app_icon_128.png",
+      "platform": "macOS",
+      "usage": "Flutter AppIcon asset app_icon_128.png",
+      "sha256": "cc407c2efce87067041583e86dff99d4d4c7438515853689a9c28c10ea796d49",
+      "width": 128,
+      "height": 128,
+      "mode": "RGBA",
+      "note": "Drop-in replacement for macos/Runner/Assets.xcassets/AppIcon.appiconset"
+    },
+    {
+      "file": "assets/brand/integration/macos/AppIcon.appiconset/app_icon_16.png",
+      "platform": "macOS",
+      "usage": "Flutter AppIcon asset app_icon_16.png",
+      "sha256": "eaf0c0262fc81dfc25fd809fe4f6e5436f580a5486a78f94f1a135ed64719ed3",
+      "width": 16,
+      "height": 16,
+      "mode": "RGBA",
+      "note": "Drop-in replacement for macos/Runner/Assets.xcassets/AppIcon.appiconset"
+    },
+    {
+      "file": "assets/brand/integration/macos/AppIcon.appiconset/app_icon_256.png",
+      "platform": "macOS",
+      "usage": "Flutter AppIcon asset app_icon_256.png",
+      "sha256": "61a892ec76d35d39ee7ce184d1bfa27ba332b3c9942373582ad3ba7224fbd3b4",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "note": "Drop-in replacement for macos/Runner/Assets.xcassets/AppIcon.appiconset"
+    },
+    {
+      "file": "assets/brand/integration/macos/AppIcon.appiconset/app_icon_32.png",
+      "platform": "macOS",
+      "usage": "Flutter AppIcon asset app_icon_32.png",
+      "sha256": "379e5152ee49383d75930a236504c285081b92d2c9b3fd8121cbdc32e1525e62",
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "note": "Drop-in replacement for macos/Runner/Assets.xcassets/AppIcon.appiconset"
+    },
+    {
+      "file": "assets/brand/integration/macos/AppIcon.appiconset/app_icon_512.png",
+      "platform": "macOS",
+      "usage": "Flutter AppIcon asset app_icon_512.png",
+      "sha256": "6b8dc12501cc9cccaec62a5f0b6cb677c9a585bc40d7c0d1e03dd7fcea4e442a",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "note": "Drop-in replacement for macos/Runner/Assets.xcassets/AppIcon.appiconset"
+    },
+    {
+      "file": "assets/brand/integration/macos/AppIcon.appiconset/app_icon_64.png",
+      "platform": "macOS",
+      "usage": "Flutter AppIcon asset app_icon_64.png",
+      "sha256": "a1c54d22134cc215e20dee396c3684814b32f4b27b9eaf477d3e9ddfc481b24a",
+      "width": 64,
+      "height": 64,
+      "mode": "RGBA",
+      "note": "Drop-in replacement for macos/Runner/Assets.xcassets/AppIcon.appiconset"
+    },
+    {
+      "file": "assets/brand/previews/android-mask-preview.png",
+      "platform": "Android",
+      "usage": "Adaptive mask preview",
+      "sha256": "200b02d7f537da790b2d0c44ef36739d18b3389ca16d963d7050d2a66119ff60",
+      "width": 1500,
+      "height": 640,
+      "mode": "RGB",
+      "note": "Circle, squircle and rounded-square launcher masks"
+    },
+    {
+      "file": "assets/brand/previews/brand-assets-preview.png",
+      "platform": "All",
+      "usage": "Brand asset preview sheet",
+      "sha256": "0df246e5c7dd584d3617b90b3dd520caf7bd8acc98673cdce3e83cc7f1d3508f",
+      "width": 1800,
+      "height": 1360,
+      "mode": "RGB",
+      "note": "Visual validation against the restored master"
+    },
+    {
+      "file": "assets/brand/previews/small-sizes-inspection.png",
+      "platform": "All",
+      "usage": "Small-size inspection sheet (actual + nearest enlargement)",
+      "sha256": "bceb80fb94adb6c1535009e67c4cf1e6f470a328219a5978f232314fef783a71",
+      "width": 1400,
+      "height": 740,
+      "mode": "RGB",
+      "note": "Legibility check for 16-128 px; no simplification applied"
+    }
+  ],
+  "source": {
+    "board": {
+      "file": "assets/logo-source/signalis-logo-master.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "e575b96450c872859bbba17909c932021e7cac1cdb1429a9a7b8fd833115d64e",
+      "description": "Supplied brand presentation board (not an isolated logo)."
+    },
+    "restored_master": {
+      "file": "assets/brand/source/signalis-logo-master.png",
+      "width": 326,
+      "height": 258,
+      "sha256": "b32c18a3a997a565e971e7d39136b9bad50088bd8329c588ac000f33de33a6db",
+      "extraction_box": [
+        30,
+        8,
+        356,
+        266
+      ],
+      "method": "Exact pixel crop of the largest complete logo instance (top-left hero area)."
+    },
+    "original_copy": {
+      "file": "assets/brand/logo/signalis-logo-original.png",
+      "sha256": "b32c18a3a997a565e971e7d39136b9bad50088bd8329c588ac000f33de33a6db"
+    },
+    "board_copy": {
+      "file": "assets/brand/source/signalis-brand-board.png",
+      "sha256": "e575b96450c872859bbba17909c932021e7cac1cdb1429a9a7b8fd833115d64e"
+    }
+  },
+  "integration_targets": {
+    "windows": [
+      {
+        "asset": "assets/brand/icons/windows/signalis.ico",
+        "target": "windows/runner/resources/app_icon.ico"
+      }
+    ],
+    "macos": [
+      {
+        "asset": "assets/brand/integration/macos/AppIcon.appiconset",
+        "target": "macos/Runner/Assets.xcassets/AppIcon.appiconset",
+        "note": "Drop-in folder (app_icon_*.png + Contents.json); keep the Bundle Identifier unchanged."
+      },
+      {
+        "asset": "assets/brand/icons/macos/signalis.icns",
+        "target": "Distribution / not used by the default Flutter Xcode template",
+        "note": "Provided for packagers that use .icns directly."
+      }
+    ],
+    "linux": [
+      {
+        "asset": "assets/brand/icons/linux/signalis-icon-{size}.png",
+        "target": "/usr/share/icons/hicolor/{size}x{size}/apps/signalis.png",
+        "note": "Set Icon=signalis in the desktop entry."
+      },
+      {
+        "asset": "assets/brand/integration/linux/signalis.desktop",
+        "target": "Distribution .desktop template",
+        "note": "Exec/StartupWMClass are placeholders; adjust to the binary name."
+      }
+    ],
+    "android": [
+      {
+        "asset": "assets/brand/icons/android/res",
+        "target": "android/app/src/main/res",
+        "note": "Merge mipmap-* and values/ic_launcher_background.xml; keep applicationId/namespace unchanged."
+      }
+    ],
+    "play_store": [
+      {
+        "asset": "assets/brand/icons/android/signalis-play-store-512.png",
+        "target": "Google Play Console store listing icon (512x512)"
+      }
+    ]
+  }
+}

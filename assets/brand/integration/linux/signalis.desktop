@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=SIGNALIS
+GenericName=Personal Technology Intelligence Center
+Comment=SEE WHAT COMES NEXT.
+Exec=signalis
+Icon=signalis
+Terminal=false
+Categories=Utility;
+StartupWMClass=signalis

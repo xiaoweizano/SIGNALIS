@@ -1,0 +1,28 @@
+name: signalis
+description: "SIGNALIS — Personal Technology Intelligence Center."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  crypto: ^3.0.8
+  ffi: ^2.2.0
+  flutter:
+    sdk: flutter
+  html: ^0.15.7
+  xml: ^7.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: MaterialIcons
+      fonts:
+        - asset: assets/fonts/MaterialIcons-Regular.otf
+  assets:
+    - assets/brand/icons/linux/signalis-icon-512.png

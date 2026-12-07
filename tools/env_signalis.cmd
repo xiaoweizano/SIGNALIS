@@ -1,0 +1,16 @@
+@echo off
+REM Use from cmd: call tools\env_signalis.cmd
+set "DEV_ROOT=F:\dev"
+set "FLUTTER_ROOT=%DEV_ROOT%\flutter"
+set "JAVA_HOME=%DEV_ROOT%\jdk-17"
+set "ANDROID_HOME=%DEV_ROOT%\android-sdk"
+set "ANDROID_SDK_ROOT=%ANDROID_HOME%"
+set "PUB_CACHE=%DEV_ROOT%\pub-cache"
+set "GRADLE_USER_HOME=%DEV_ROOT%\gradle-home"
+set "HTTP_PROXY=http://192.168.1.2:7890"
+set "HTTPS_PROXY=http://192.168.1.2:7890"
+set "http_proxy=%HTTP_PROXY%"
+set "https_proxy=%HTTPS_PROXY%"
+set "NO_PROXY=localhost,127.0.0.1,::1"
+set "GRADLE_OPTS=-Dhttp.proxyHost=192.168.1.2 -Dhttp.proxyPort=7890 -Dhttps.proxyHost=192.168.1.2 -Dhttps.proxyPort=7890"
+set "PATH=%FLUTTER_ROOT%\bin;%JAVA_HOME%\bin;%ANDROID_HOME%\cmdline-tools\latest\bin;%ANDROID_HOME%\platform-tools;%PATH%"
